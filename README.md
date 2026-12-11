@@ -1,7 +1,7 @@
-# Continuous Compliance: audit evidence as code – companion repository
+# Continuous Compliance: Audit Evidence as Code – companion repository
 
-Code and configuration for the course **Continuous compliance: audit evidence as code** (German:
-*Continuous Compliance: Nachweise als Code zum Anfassen*). The course proves compliance on every
+Code and configuration for the course **Continuous Compliance: Audit Evidence as Code** (German:
+*Continuous Compliance: Prüfnachweise als Code*). The course proves compliance on every
 commit instead of once a year: every control becomes a check command with an exit code, every result
 becomes a piece of evidence that is stored immutably, chained, signed and described in OSCAL – and at
 the end a job writes the assessment report.
