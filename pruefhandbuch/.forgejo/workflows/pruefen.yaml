@@ -1,0 +1,87 @@
+name: pruefen
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+
+jobs:
+  pruefhandbuch-pruefen:
+    runs-on: werk1
+    steps:
+      - name: Prüfhandbuch holen
+        run: git clone ${{ forgejo.server_url }}/${{ forgejo.repository }}.git handbuch
+
+      - name: Stand auschecken
+        run: git -C handbuch checkout ${{ forgejo.sha }}
+
+      - name: Katalog lesbar
+        run: yq -e ".katalog.version" handbuch/katalog.yaml
+
+      - name: Rego-Regeln in kanonischer Form
+        run: opa fmt --list --fail handbuch/regeln
+
+      - name: Rego-Regeln testen
+        run: opa test handbuch/regeln
+
+      - name: Kyverno-Richtlinien eichen
+        run: kyverno test handbuch/kyverno/tests
+
+      - name: "Katalog: kein erwarteter Exit-Code gilt zugleich als nicht prüfbar"
+        run: yq -e '[.kontrollen[] | select(.pruefung.erwartet as $e | (.pruefung.nicht_pruefbar // []) | index($e))] | length == 0' handbuch/katalog.yaml
+
+      - name: "Wächter prüft dasselbe wie K-14"
+        run: |
+          yq -r '.kontrollen[] | select(.id == "K-14") | .pruefung.befehl' handbuch/katalog.yaml > k14.txt
+          yq -r 'select(.kind == "CronJob") | .spec.jobTemplate.spec.template.spec.containers[0].command[2]' handbuch/waechter/waechter.yaml > waechter.txt
+          diff k14.txt waechter.txt
+
+      - name: Sammler-Programm ohne Syntaxfehler
+        run: bash -n handbuch/sammler/sammeln.sh
+
+      - name: "Befundregel geeicht: skip ist eine Abweichung (Beleg aus Blatt 33)"
+        run: |
+          jq --arg p k02-kein-root -f handbuch/sammler/befund.jq handbuch/sammler/tests/policyreports-blatt33.json > k02.json
+          jq -e '.skip == 1 and .status == "nicht_erfuellt"' k02.json
+          jq --arg p k01-nicht-privilegiert -f handbuch/sammler/befund.jq handbuch/sammler/tests/policyreports-blatt33.json > k01.json
+          jq -e '.skip == 0 and .status == "erfuellt"' k01.json
+
+      - name: Kettenprüfer ohne Syntaxfehler
+        run: bash -n handbuch/kette/pruefen.sh
+
+      - name: "OSCAL: Katalog ist aus katalog.yaml erzeugt"
+        run: |
+          cd handbuch/oscal
+          /opt/trestle/bin/python3 katalog_nach_oscal.py ../katalog.yaml catalogs/kontrollkatalog/catalog.json
+          git diff --exit-code catalogs/kontrollkatalog/catalog.json
+
+      - name: "OSCAL: Katalog gültig"
+        run: oscal-cli --no-color validate handbuch/oscal/catalogs/kontrollkatalog/catalog.json
+
+      - name: "OSCAL: Profil CRA gültig"
+        run: oscal-cli --no-color validate handbuch/oscal/profiles/cra/profile.json
+
+      - name: "OSCAL: Umsetzung ist aus den Regeln erzeugt"
+        run: |
+          cd handbuch/oscal
+          /opt/trestle/bin/python3 umsetzung_nach_oscal.py .. component-definitions/regeln/component-definition.json
+          git diff --exit-code component-definitions/regeln/component-definition.json
+
+      - name: "OSCAL: Umsetzung gültig"
+        run: oscal-cli --no-color validate handbuch/oscal/component-definitions/regeln/component-definition.json
+
+      - name: "OSCAL: Ergebnis-Übersetzer ohne Syntaxfehler"
+        run: /opt/trestle/bin/python3 -m py_compile handbuch/oscal/nachweise_nach_oscal.py
+
+      - name: "OSCAL: Bericht-Schreiber ohne Syntaxfehler"
+        run: /opt/trestle/bin/python3 -m py_compile handbuch/oscal/bericht.py
+
+      - name: "Ausnahmeregister: begründet, mit Ausgleich, von anderen genehmigt, höchstens 30 Tage"
+        run: yq -e -s '(.[0].kontrollen | map(.id)) as $ids | .[1].ausnahmen | (map(.id) | unique | length) == length and all((.kontrolle | IN($ids[])) and (.begruendung | length > 0) and (.ausgleich | length > 0) and .beantragt_von != .genehmigt_von and (.gilt_bis | fromdateiso8601) > (.genehmigt_am | fromdateiso8601) and (.gilt_bis | fromdateiso8601) - (.genehmigt_am | fromdateiso8601) <= 30 * 86400)' handbuch/katalog.yaml handbuch/ausnahmen.yaml
+
+      - name: "Ausnahmeregister: jede PolicyException steht offen im Register, mit derselben Frist"
+        run: |
+          shopt -s nullglob
+          yq -e -s '.[0].ausnahmen as $r | .[1:] | all(.spec.expiresAt as $bis | .metadata.labels["pruefhandbuch/ausnahme"] as $id | [$r[] | select(.id == $id and .status == "offen" and .gilt_bis == $bis)] | length == 1)' handbuch/ausnahmen.yaml handbuch/ausnahmen/*.yaml

@@ -1,0 +1,40 @@
+# Ausnahmeregister der Revision: genehmigte, befristete Abweichungen von Kontrollen.
+# Eine Ausnahme macht eine Kontrolle nicht grün. Sie belegt, dass die Abweichung
+# bekannt, begründet, genehmigt und befristet ist. Einträge werden nie gelöscht,
+# sondern beendet (status: beendet, beendet_am).
+ausnahmen:
+  - id: A-01
+    kontrolle: K-06
+    status: offen
+    begruendung: Das Lager werk1:5000 läuft ohne Anmeldung; Anmeldung für Runner, k3s und Sammler ist ein eigenes Vorhaben.
+    ausgleich: Das Kontobuch läuft nur per Digest (K-05) und mit Signatur der Pipeline (K-11); ein untergeschobenes Image fällt auf.
+    beantragt_von: betrieb
+    genehmigt_von: revision
+    genehmigt_am: "2026-12-10T16:35:00Z"
+    gilt_bis: "2026-12-24T00:00:00Z"
+
+  - id: A-02
+    kontrolle: K-02
+    status: beendet
+    begruendung: Notfall – die Bereitschaft untersucht Netzwerkprobleme im Namensraum kontobuch und braucht dafür einen Werkzeug-Pod mit root.
+    ausgleich: Nur der Pod werkzeug im Namensraum kontobuch, nicht privilegiert, mit Speichergrenze, Image per Digest; die PolicyException läuft zur selben Zeit ab.
+    beantragt_von: bereitschaft
+    genehmigt_von: revision
+    genehmigt_am: "2026-12-10T16:35:00Z"
+    gilt_bis: "2026-12-10T17:15:00Z"
+    richtlinie: ausnahmen/a02-werkzeug.yaml
+    beendet_am: "2026-12-10T17:41:47Z"
+    beendet_wie: Ablauf von K-15 gemeldet (Blatt 33); Werkzeug-Pod und PolicyException entfernt, Datei des Passierscheins gelöscht.
+
+  - id: A-03
+    kontrolle: K-02
+    status: beendet
+    begruendung: Monatsabschluss – die Bereitschaft untersucht den Speicherbedarf des Kontobuchs und braucht dafür einen Analyse-Pod mit root.
+    ausgleich: Nur der Pod analyse im Namensraum kontobuch, nicht privilegiert, mit Speichergrenze, Image per Digest; die PolicyException läuft zur selben Zeit ab.
+    beantragt_von: bereitschaft
+    genehmigt_von: revision
+    genehmigt_am: "2026-12-10T23:50:00Z"
+    gilt_bis: "2026-12-11T01:00:00Z"
+    richtlinie: ausnahmen/a03-analyse.yaml
+    beendet_am: "2026-12-10T23:55:06Z"
+    beendet_wie: Analyse abgeschlossen, Speichergrenze 384Mi über die Pipeline (Kontobuch Lauf 10); Analyse-Pod und PolicyException vor Ablauf entfernt, Datei des Passierscheins gelöscht.

@@ -1,0 +1,82 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: waechter
+  namespace: revision
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: waechter-liest
+  namespace: kontobuch
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: ["kontobuch"]
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: waechter-liest
+  namespace: kontobuch
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: waechter-liest
+subjects:
+  - kind: ServiceAccount
+    name: waechter
+    namespace: revision
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: drift-waechter
+  namespace: revision
+spec:
+  schedule: "*/5 * * * *"
+  timeZone: Etc/UTC
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 120
+      template:
+        metadata:
+          labels:
+            app: drift-waechter
+        spec:
+          serviceAccountName: waechter
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: waechter
+              image: werk1:5000/sammler@sha256:23171016341eda82e1935e4c3596b16a1792baa1f3ed82c697a085101dd71782
+              # derselbe Befehl wie K-14 im Katalog (die Pipeline vergleicht beide)
+              command:
+                - bash
+                - -c
+                - kubectl get deployment kontobuch -n kontobuch --show-managed-fields -o json | jq -ec '[.metadata.managedFields[] | select(.subresource != "status") | .manager + " " + .operation] | unique - ["helm Apply"] | ., length == 0'
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              resources:
+                requests:
+                  cpu: 10m
+                  memory: 32Mi
+                limits:
+                  memory: 128Mi
+              volumeMounts:
+                - name: arbeit
+                  mountPath: /home/sammler
+          volumes:
+            - name: arbeit
+              emptyDir: {}

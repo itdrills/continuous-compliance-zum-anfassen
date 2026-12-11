@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: beleg-digest
+  namespace: kontobuch
+spec:
+  containers:
+    - name: app
+      image: werk1:5000/kontobuch@sha256:53b56f9c729c6dbca8daf29e183fed984fc6bc8d961f36d4d8c9ba358adf5de3
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: beleg-latest
+  namespace: kontobuch
+spec:
+  containers:
+    - name: app
+      image: werk1:5000/kontobuch:latest
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: beleg-tag-und-digest
+  namespace: kontobuch
+spec:
+  containers:
+    - name: app
+      image: werk1:5000/kontobuch:latest@sha256:53b56f9c729c6dbca8daf29e183fed984fc6bc8d961f36d4d8c9ba358adf5de3
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: beleg-zweiter-container
+  namespace: kontobuch
+spec:
+  containers:
+    - name: app
+      image: werk1:5000/kontobuch@sha256:53b56f9c729c6dbca8daf29e183fed984fc6bc8d961f36d4d8c9ba358adf5de3
+    - name: helfer
+      image: werk1:5000/kontobuch:latest
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: beleg-anderswo
+  namespace: anderswo
+spec:
+  containers:
+    - name: app
+      image: werk1:5000/kontobuch:latest

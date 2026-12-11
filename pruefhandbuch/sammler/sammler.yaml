@@ -1,0 +1,198 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: revision
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: sammler
+  namespace: revision
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: sammler-liest
+  namespace: kontobuch
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["wgpolicyk8s.io"]
+    resources: ["policyreports"]
+    verbs: ["get", "list"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: ["kontobuch"]
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: sammler-liest
+  namespace: kontobuch
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: sammler-liest
+subjects:
+  - kind: ServiceAccount
+    name: sammler
+    namespace: revision
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: sammler-liest-richtlinien
+rules:
+  - apiGroups: ["policies.kyverno.io"]
+    resources: ["validatingpolicies"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: sammler-liest-richtlinien
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sammler-liest-richtlinien
+subjects:
+  - kind: ServiceAccount
+    name: sammler
+    namespace: revision
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: sammler
+  namespace: revision
+spec:
+  schedule: "17 * * * *"
+  timeZone: Etc/UTC
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 900
+      template:
+        metadata:
+          labels:
+            app: sammler
+        spec:
+          serviceAccountName: sammler
+          restartPolicy: Never
+          nodeSelector:
+            kubernetes.io/hostname: werk1
+          securityContext:
+            runAsNonRoot: true
+            fsGroup: 10002
+            seccompProfile:
+              type: RuntimeDefault
+          initContainers:
+            # Der Gehilfe: schreibt das Audit-Log der API ab (root, nur lesend eingehängt)
+            # und notiert vorher, bis wann die Abschrift reicht.
+            - name: gehilfe
+              image: werk1:5000/sammler@sha256:6f804287b508adf0996dfcd32902a48765947abfdebab88a35ffb17ddf8b91c0
+              workingDir: /
+              command:
+                - sh
+                - -c
+                - date -u +%Y-%m-%dT%H:%M:%S.%6NZ > /auditkopie/stand && install -m 0444 /auditregel/audit.yaml /auditkopie/audit-richtlinie.yaml && sleep 2 && find /audit -maxdepth 1 -name 'audit*.log' -exec install -m 0444 {} /auditkopie/ ';'
+              securityContext:
+                runAsUser: 0
+                runAsNonRoot: false
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 32Mi
+                limits:
+                  memory: 128Mi
+              volumeMounts:
+                - name: audit
+                  mountPath: /audit
+                  readOnly: true
+                - name: auditregel
+                  mountPath: /auditregel/audit.yaml
+                  readOnly: true
+                - name: auditkopie
+                  mountPath: /auditkopie
+          containers:
+            - name: sammler
+              image: werk1:5000/sammler@sha256:6f804287b508adf0996dfcd32902a48765947abfdebab88a35ffb17ddf8b91c0
+              env:
+                - name: PRUEFHANDBUCH
+                  value: v0.11.2
+                - name: FORGEJO
+                  value: http://werk1:3000
+                - name: ARCHIV
+                  value: http://werk1:9000/nachweise
+                - name: ARCHIV_ZUGANG
+                  valueFrom:
+                    secretKeyRef:
+                      name: sammler-archiv
+                      key: zugang
+                - name: ARCHIV_GEHEIMNIS
+                  valueFrom:
+                    secretKeyRef:
+                      name: sammler-archiv
+                      key: geheimnis
+                - name: SIEGEL
+                  value: /siegel/sammler.key
+                - name: COSIGN_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: sammler-siegel
+                      key: passwort
+                - name: AUDIT
+                  value: /auditkopie
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 256Mi
+                limits:
+                  memory: 1Gi
+              volumeMounts:
+                - name: arbeit
+                  mountPath: /home/sammler
+                - name: tmp
+                  mountPath: /tmp
+                - name: siegel
+                  mountPath: /siegel
+                  readOnly: true
+                - name: auditkopie
+                  mountPath: /auditkopie
+                  readOnly: true
+          volumes:
+            - name: arbeit
+              emptyDir: {}
+            - name: tmp
+              emptyDir: {}
+            - name: siegel
+              secret:
+                secretName: sammler-siegel
+                defaultMode: 0440
+                items:
+                  - key: schluessel
+                    path: sammler.key
+            - name: audit
+              hostPath:
+                path: /var/lib/rancher/k3s/server/logs
+                type: Directory
+            - name: auditregel
+              hostPath:
+                path: /var/lib/rancher/k3s/server/audit.yaml
+                type: File
+            - name: auditkopie
+              emptyDir: {}

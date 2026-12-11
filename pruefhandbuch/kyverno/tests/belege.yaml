@@ -1,0 +1,103 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: beleg-gut
+  namespace: kontobuch
+spec:
+  containers:
+    - name: app
+      image: werk1:5000/kontobuch:latest
+      securityContext:
+        privileged: false
+        runAsNonRoot: true
+      resources:
+        limits:
+          memory: 128Mi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: beleg-privilegiert
+  namespace: kontobuch
+spec:
+  containers:
+    - name: app
+      image: werk1:5000/kontobuch:latest
+      securityContext:
+        privileged: true
+        runAsNonRoot: true
+      resources:
+        limits:
+          memory: 128Mi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: beleg-root
+  namespace: kontobuch
+spec:
+  containers:
+    - name: app
+      image: werk1:5000/kontobuch:latest
+      securityContext:
+        privileged: false
+        runAsNonRoot: false
+      resources:
+        limits:
+          memory: 128Mi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: beleg-nur-cpu
+  namespace: kontobuch
+spec:
+  containers:
+    - name: app
+      image: werk1:5000/kontobuch:latest
+      securityContext:
+        privileged: false
+        runAsNonRoot: true
+      resources:
+        limits:
+          cpu: 500m
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: beleg-ohne-angaben
+  namespace: kontobuch
+spec:
+  containers:
+    - name: app
+      image: werk1:5000/kontobuch:latest
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: beleg-zweiter-container
+  namespace: kontobuch
+spec:
+  containers:
+    - name: app
+      image: werk1:5000/kontobuch:latest
+      securityContext:
+        privileged: false
+        runAsNonRoot: true
+      resources:
+        limits:
+          memory: 128Mi
+    - name: helfer
+      image: werk1:5000/kontobuch:latest
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: beleg-anderswo
+  namespace: anderswo
+spec:
+  containers:
+    - name: app
+      image: werk1:5000/kontobuch:latest
+      securityContext:
+        privileged: true

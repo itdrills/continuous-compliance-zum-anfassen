@@ -1,0 +1,32 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: k01-nicht-privilegiert
+  labels:
+    pruefhandbuch/kontrolle: K-01
+  annotations:
+    pruefhandbuch/titel: Container laufen nicht privilegiert
+spec:
+  validationActions:
+    - Deny
+  evaluation:
+    background:
+      enabled: true
+  matchConstraints:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: kontobuch
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods]
+  validations:
+    - expression: >-
+        object.spec.containers.all(c,
+          c.?securityContext.?privileged.orValue(true) == false)
+      messageExpression: >-
+        'K-01: Container ' +
+        object.spec.containers.filter(c,
+          c.?securityContext.?privileged.orValue(true) != false).map(c, c.name).join(', ') +
+        ' hat privileged nicht ausdrücklich auf false'

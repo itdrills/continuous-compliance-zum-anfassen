@@ -1,0 +1,252 @@
+katalog:
+  name: Prüfhandbuch Kontobuch
+  version: 0.11.2
+  stand: 2026-12-10
+  herausgeber: Revision
+  normen:
+    c5: BSI C5:2020
+    nis2: Richtlinie (EU) 2022/2555
+    iso27001: ISO/IEC 27001:2022 Anhang A
+    cra: Verordnung (EU) 2024/2847
+    dora: Verordnung (EU) 2022/2554
+
+kontrollen:
+  - id: K-01
+    titel: Container laufen nicht privilegiert
+    anforderung: Container sollen nur die Rechte haben, die sie brauchen.
+    ziel: Jeder Container des Kontobuchs hat privileged ausdrücklich auf false.
+    eigentuemer: produkt
+    pruefung:
+      befehl: kubectl wait pod -l app=kontobuch -n kontobuch --for=jsonpath='{.spec.containers[0].securityContext.privileged}'=false --timeout=5s
+      erwartet: 0
+    normen:
+      c5: [OPS-23]
+      nis2: [Art. 21 Abs. 2 lit. e]
+      iso27001: [A.8.2, A.8.9]
+      cra: [Anh. I Teil I Nr. 2 lit. b, Anh. I Teil I Nr. 2 lit. j]
+      dora: [Art. 9 Abs. 4 lit. c]
+
+  - id: K-02
+    titel: Container laufen nicht als root
+    anforderung: Dienste sollen mit minimalen Rechten betrieben werden.
+    ziel: Jeder Container des Kontobuchs hat runAsNonRoot auf true; Kubernetes startet ihn sonst nicht.
+    eigentuemer: produkt
+    pruefung:
+      befehl: kubectl wait pod -l app=kontobuch -n kontobuch --for=jsonpath='{.spec.containers[0].securityContext.runAsNonRoot}'=true --timeout=5s
+      erwartet: 0
+    normen:
+      c5: [OPS-23]
+      nis2: [Art. 21 Abs. 2 lit. e]
+      iso27001: [A.8.2, A.8.9]
+      cra: [Anh. I Teil I Nr. 2 lit. b, Anh. I Teil I Nr. 2 lit. k]
+      dora: [Art. 9 Abs. 4 lit. c]
+
+  - id: K-03
+    titel: Container haben eine Speichergrenze
+    anforderung: Die Kapazität der Systeme soll gesteuert werden.
+    ziel: Jeder Container des Kontobuchs hat eine Speichergrenze (resources.limits.memory).
+    eigentuemer: produkt
+    pruefung:
+      befehl: kubectl wait pod -l app=kontobuch -n kontobuch --for=jsonpath='{.spec.containers[0].resources.limits.memory}' --timeout=5s
+      erwartet: 0
+    normen:
+      c5: [OPS-03]
+      nis2: []
+      iso27001: [A.8.6]
+      cra: [Anh. I Teil I Nr. 2 lit. h, Anh. I Teil I Nr. 2 lit. i]
+      dora: [Art. 7 lit. c]
+    hinweis: C5 OPS-03 und DORA Art. 7 lit. c sind Interpretation; NIS2 hat keine direkte Entsprechung.
+
+  - id: K-04
+    titel: Images kommen aus dem eigenen Lager
+    anforderung: Es soll nur freigegebene Software betrieben werden.
+    ziel: Das Image des Kontobuchs beginnt mit werk1:5000/.
+    eigentuemer: betrieb
+    pruefung:
+      befehl: kubectl get pods -l app=kontobuch -n kontobuch -o jsonpath='{.items[0].spec.containers[0].image}' | grep -q '^werk1:5000/'
+      erwartet: 0
+    normen:
+      c5: [PSS-11]
+      nis2: [Art. 21 Abs. 2 lit. d]
+      iso27001: [A.8.19]
+      cra: []
+      dora: []
+    hinweis: C5 PSS-11 richtet sich an Cloud-Anbieter; hier auf die eigene Plattform übertragen (Interpretation).
+
+  - id: K-05
+    titel: Images sind per Digest festgelegt
+    anforderung: Es soll nachvollziehbar sein, welche Version im Betrieb läuft.
+    ziel: Das Image des Kontobuchs ist mit @sha256:<digest> angegeben, nicht nur mit einem Tag.
+    eigentuemer: produkt
+    pruefung:
+      befehl: kubectl get pods -l app=kontobuch -n kontobuch -o jsonpath='{.items[0].spec.containers[0].image}' | grep -q '@sha256:'
+      erwartet: 0
+    normen:
+      c5: [AM-02, DEV-08]
+      nis2: [Art. 21 Abs. 2 lit. e]
+      iso27001: [A.8.9, A.8.32]
+      cra: [Anh. I Teil I Nr. 2 lit. f]
+      dora: [Art. 9 Abs. 4 lit. e]
+
+  - id: K-06
+    titel: Das Lager verlangt eine Anmeldung
+    anforderung: Zugriffe auf Systeme sollen authentifiziert sein.
+    ziel: Die Registry werk1:5000 antwortet ohne Anmeldung mit HTTP 401; curl -f endet dann mit 22.
+    eigentuemer: betrieb
+    pruefung:
+      befehl: curl -sf -o /dev/null http://werk1:5000/v2/_catalog
+      erwartet: 22
+      nicht_pruefbar: [6, 7, 28]
+    normen:
+      c5: [IDM-09]
+      nis2: [Art. 21 Abs. 2 lit. i]
+      iso27001: [A.5.15, A.8.5]
+      cra: []
+      dora: [Art. 9 Abs. 4 lit. c, Art. 9 Abs. 4 lit. d]
+
+  - id: K-07
+    titel: Das Pipeline-Konto liest keine Geheimnisse des Clusters
+    anforderung: Technische Konten sollen nur die Rechte haben, die sie für ihre Aufgabe brauchen.
+    ziel: Das Konto runner darf keine Secrets im Namespace kube-system lesen; kubectl auth can-i antwortet no und endet mit 1.
+    eigentuemer: betrieb
+    pruefung:
+      befehl: sudo -u runner kubectl --kubeconfig /home/runner/.kube/config auth can-i get secrets -n kube-system
+      erwartet: 1
+    normen:
+      c5: [IDM-06, OIS-04]
+      nis2: [Art. 21 Abs. 2 lit. i]
+      iso27001: [A.5.3, A.8.2]
+      cra: []
+      dora: [Art. 9 Abs. 4 lit. c]
+
+  - id: K-08
+    titel: Die Kubernetes-API ist nicht anonym erreichbar
+    anforderung: Zugriffe auf Systeme sollen authentifiziert sein.
+    ziel: Die API auf werk1:6443 antwortet ohne Anmeldung mit HTTP 401; curl -f endet dann mit 22.
+    eigentuemer: betrieb
+    pruefung:
+      befehl: curl -skf -o /dev/null https://werk1:6443/api
+      erwartet: 22
+      nicht_pruefbar: [6, 7, 28]
+    normen:
+      c5: [IDM-09]
+      nis2: [Art. 21 Abs. 2 lit. i]
+      iso27001: [A.8.5]
+      cra: []
+      dora: [Art. 9 Abs. 4 lit. d]
+
+  - id: K-09
+    titel: Die Kubernetes-API schreibt ein Audit-Log
+    anforderung: Änderungen an Systemen sollen nachvollziehbar sein.
+    ziel: Die Datei /var/lib/rancher/k3s/server/logs/audit.log auf werk1 existiert und ist nicht leer (geprüft an der Abschrift, die der Gehilfe des Sammlers nach /auditkopie legt).
+    eigentuemer: betrieb
+    pruefung:
+      befehl: test -s /auditkopie/audit.log
+      erwartet: 0
+    normen:
+      c5: [OPS-10, DEV-07]
+      nis2: [Art. 21 Abs. 2 lit. b]
+      iso27001: [A.8.15]
+      cra: []
+      dora: [Art. 10 Abs. 1]
+    hinweis: NIS2 lit. b und DORA Art. 10 Abs. 1 sind Interpretation (Protokolle als Voraussetzung für Erkennung und Behandlung). Geprüft wird, dass ein Log da ist, nicht was die Audit-Richtlinie erfasst.
+
+  - id: K-10
+    titel: Das Kontobuch antwortet
+    anforderung: Die Verfügbarkeit des Dienstes soll überwacht werden.
+    ziel: GET http://werk2:30080/gesund antwortet mit HTTP 200; curl -f endet dann mit 0.
+    eigentuemer: produkt
+    pruefung:
+      befehl: curl -sf -o /dev/null http://werk2:30080/gesund
+      erwartet: 0
+    normen:
+      c5: [OPS-02]
+      nis2: [Art. 21 Abs. 2 lit. c]
+      iso27001: [A.8.16]
+      cra: [Anh. I Teil I Nr. 2 lit. h]
+      dora: [Art. 9 Abs. 1]
+    hinweis: C5 OPS-02 und NIS2 lit. c sind Interpretation (Überwachung der Dienstgüte bzw. Aufrechterhaltung des Betriebs).
+
+  - id: K-11
+    titel: Images sind signiert
+    anforderung: Es soll nur Software in Betrieb gehen, die den vorgesehenen Weg genommen hat.
+    ziel: Das laufende Image des Kontobuchs trägt eine Signatur, die mit dem Schlüssel aus dem Prüfhandbuch prüfbar ist; cosign verify endet mit 0.
+    eigentuemer: produkt
+    pruefung:
+      befehl: cosign verify --key http://werk1:3000/kurs/pruefhandbuch/raw/tag/v0.2.0/schluessel/kontobuch.pub --allow-http-registry --insecure-ignore-tlog=true $IMAGE
+      erwartet: 0
+      nicht_pruefbar: [1]
+    normen:
+      c5: [DEV-09]
+      nis2: [Art. 21 Abs. 2 lit. d, Art. 21 Abs. 2 lit. e]
+      iso27001: [A.8.32]
+      cra: [Anh. I Teil I Nr. 2 lit. f]
+      dora: [Art. 9 Abs. 4 lit. e]
+    hinweis: $IMAGE ist das Image des laufenden Pods mit Digest (wie bei K-05 abgefragt). Signatur als Freigabe nach DEV-09 ist Interpretation.
+
+  - id: K-12
+    titel: Images haben keine kritische Schwachstelle mit verfügbarer Korrektur
+    anforderung: Bekannte Schwachstellen sollen erkannt und zeitnah behoben werden.
+    ziel: Trivy findet im laufenden Image keine Schwachstelle der Stufe CRITICAL, für die es eine korrigierte Version gibt; trivy endet dann mit 0 (3 = Befund, 1 = Prüfung nicht möglich).
+    eigentuemer: produkt
+    pruefung:
+      befehl: trivy image --image-src remote --insecure --scanners vuln --severity CRITICAL --ignore-unfixed --exit-code 3 --quiet $IMAGE
+      erwartet: 0
+      nicht_pruefbar: [1]
+    normen:
+      c5: [OPS-22]
+      nis2: [Art. 21 Abs. 2 lit. e]
+      iso27001: [A.8.8]
+      cra: [Anh. I Teil I Nr. 2 lit. a]
+      dora: [Art. 9 Abs. 4 lit. f]
+    hinweis: Schwelle CRITICAL mit Korrektur ist eine Festlegung der Revision; HIGH wird berichtet, nicht gesperrt. DORA lit. f (Patches und Aktualisierungen) ist Interpretation.
+
+  - id: K-13
+    titel: Zu jedem Image gibt es eine signierte Stückliste
+    anforderung: Die Bestandteile der Software sollen bekannt und dokumentiert sein.
+    ziel: Am laufenden Image hängt eine SBOM im Format SPDX, signiert mit dem Schlüssel aus dem Prüfhandbuch; cosign verify-attestation endet mit 0.
+    eigentuemer: produkt
+    pruefung:
+      befehl: cosign verify-attestation --key http://werk1:3000/kurs/pruefhandbuch/raw/tag/v0.2.0/schluessel/kontobuch.pub --allow-http-registry --insecure-ignore-tlog=true --type spdxjson $IMAGE
+      erwartet: 0
+    normen:
+      c5: [AM-01]
+      nis2: [Art. 21 Abs. 2 lit. d]
+      iso27001: [A.5.9]
+      cra: [Anh. I Teil II Nr. 1]
+      dora: [Art. 8 Abs. 1]
+    hinweis: C5 AM-01, ISO A.5.9 und DORA Art. 8 Abs. 1 sind Interpretation (Stückliste als Inventar der Softwarebestandteile). Kein nicht_pruefbar - cosign verify-attestation endet bei fehlender Stückliste und bei Fehlern gleich mit 1; im Zweifel nicht erfüllt.
+
+  - id: K-14
+    titel: Das Kontobuch wird nur über die Pipeline geändert
+    anforderung: Änderungen am Betrieb sollen nur auf dem freigegebenen Weg erfolgen.
+    ziel: Das Deployment des Kontobuchs hat außer Helm (Auslieferung der Pipeline, Operation Apply) niemand geändert; Statusmeldungen zählen nicht.
+    eigentuemer: betrieb
+    pruefung:
+      befehl: kubectl get deployment kontobuch -n kontobuch --show-managed-fields -o json | jq -ec '[.metadata.managedFields[] | select(.subresource != "status") | .manager + " " + .operation] | unique - ["helm Apply"] | ., length == 0'
+      erwartet: 0
+      nicht_pruefbar: [4, 5]
+    normen:
+      c5: [DEV-09]
+      nis2: [Art. 21 Abs. 2 lit. e]
+      iso27001: [A.8.9, A.8.32]
+      cra: [Anh. I Teil I Nr. 2 lit. f]
+      dora: [Art. 9 Abs. 4 lit. e]
+    hinweis: Prüft die Feldverwalter (managedFields), nicht die Werte. Helm von Hand und ein vollständiges Manifest mit --server-side --field-manager=helm fallen nicht auf - das zeigt nur das Audit-Log (K-09). Nur das Deployment; Service und Datenträger prüft die Kontrolle nicht. C5 DEV-09 und CRA lit. f sind Interpretation.
+
+  - id: K-15
+    titel: Keine Ausnahme ist abgelaufen
+    anforderung: Abweichungen von Kontrollen sollen genehmigt, dokumentiert und zeitlich befristet sein.
+    ziel: Im Ausnahmeregister (ausnahmen.yaml) der geprüften Ausgabe hat keine offene Ausnahme ein gilt_bis in der Vergangenheit.
+    eigentuemer: betrieb
+    pruefung:
+      befehl: curl -sf "$FORGEJO/kurs/pruefhandbuch/raw/tag/$PRUEFHANDBUCH/ausnahmen.yaml" | yq -ec '(now | todate) as $jetzt | [.ausnahmen[] | select(.status == "offen")] | map({id, kontrolle, gilt_bis}), (map(select(.gilt_bis <= $jetzt) | .id) | ., length == 0)'
+      erwartet: 0
+      nicht_pruefbar: [4, 5]
+    normen:
+      c5: [SP-03]
+      nis2: [Art. 21 Abs. 2 lit. f]
+      iso27001: [A.5.36]
+      cra: []
+      dora: []
+    hinweis: $FORGEJO und $PRUEFHANDBUCH setzt der Sammler. Prüft Ablauf und Status im Register, nicht ob jede PolicyException im Cluster im Register steht. NIS2 lit. f und ISO A.5.36 sind Interpretation.

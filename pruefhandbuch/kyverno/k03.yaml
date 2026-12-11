@@ -1,0 +1,32 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: k03-speichergrenze
+  labels:
+    pruefhandbuch/kontrolle: K-03
+  annotations:
+    pruefhandbuch/titel: Container haben eine Speichergrenze
+spec:
+  validationActions:
+    - Deny
+  evaluation:
+    background:
+      enabled: true
+  matchConstraints:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: kontobuch
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods]
+  validations:
+    - expression: >-
+        object.spec.containers.all(c,
+          c.?resources.?limits.?memory.hasValue())
+      messageExpression: >-
+        'K-03: Container ' +
+        object.spec.containers.filter(c,
+          !c.?resources.?limits.?memory.hasValue()).map(c, c.name).join(', ') +
+        ' hat keine Speichergrenze (resources.limits.memory)'

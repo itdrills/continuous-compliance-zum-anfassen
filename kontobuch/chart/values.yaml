@@ -1,0 +1,28 @@
+image:
+  repository: werk1:5000/kontobuch
+  tag: latest
+  digest: ""
+
+build: ""
+
+podSecurityContext:
+  fsGroup: 10001
+
+securityContext:
+  privileged: false
+  runAsNonRoot: true
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    memory: 384Mi
+
+nodeSelector:
+  kubernetes.io/hostname: werk2
+
+service:
+  nodePort: 30080
+
+speicher: 1Gi

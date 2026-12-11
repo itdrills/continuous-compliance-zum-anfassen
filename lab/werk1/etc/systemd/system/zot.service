@@ -1,0 +1,13 @@
+[Unit]
+Description=zot – Registry des Prüflabors
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=zot
+Group=zot
+ExecStart=/usr/local/bin/zot serve /etc/zot/config.json
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

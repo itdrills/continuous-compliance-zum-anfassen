@@ -1,0 +1,62 @@
+name: bericht
+
+on:
+  schedule:
+    - cron: "45 5 * * *"
+  workflow_dispatch:
+
+jobs:
+  pruefbericht:
+    runs-on: werk1
+    env:
+      RC_HOST_tresor: http://berichter:${{ secrets.BERICHTER_GEHEIMNIS }}@werk1:9000
+    steps:
+      - name: Prüfhandbuch holen
+        run: git clone ${{ forgejo.server_url }}/${{ forgejo.repository }}.git handbuch
+
+      - name: Stand auschecken
+        run: git -C handbuch checkout ${{ forgejo.sha }}
+
+      - name: Abschrift des Tresors
+        run: rc get --recursive --quiet tresor/nachweise/ abschrift/
+
+      - name: Kette prüfen – mit Befund kein Bericht
+        run: |
+          set -o pipefail
+          handbuch/kette/pruefen.sh abschrift handbuch/schluessel/sammler.pub | tee kette.txt
+
+      - name: Stichtag = letztes Blatt
+        run: echo "GANG=$(jq -r .gang abschrift/kette/kopf.json)" >> ${FORGEJO_ENV}
+
+      - name: Prüfprotokoll des Stichtags
+        run: /opt/trestle/bin/python3 handbuch/oscal/nachweise_nach_oscal.py abschrift/${GANG} protokoll.json
+
+      - name: Bericht schreiben
+        run: /opt/trestle/bin/python3 handbuch/oscal/bericht.py protokoll.json kette.txt bericht
+
+      - name: Bericht gültig (OSCAL)
+        run: oscal-cli --no-color validate bericht/pruefbericht.json
+
+      - name: Ohne externe Dienste siegeln
+        run: cosign signing-config create --out ohne-dienste.json
+
+      - name: Prüfprotokoll siegeln
+        env:
+          COSIGN_PRIVATE_KEY: ${{ secrets.SIEGEL_REVISION }}
+          COSIGN_PASSWORD: ${{ secrets.SIEGEL_PASSWORT }}
+        run: cosign sign-blob --key env://COSIGN_PRIVATE_KEY --signing-config ohne-dienste.json --bundle bericht/pruefbericht.json.sigstore.json bericht/pruefbericht.json
+
+      - name: Lesefassung siegeln
+        env:
+          COSIGN_PRIVATE_KEY: ${{ secrets.SIEGEL_REVISION }}
+          COSIGN_PASSWORD: ${{ secrets.SIEGEL_PASSWORT }}
+        run: cosign sign-blob --key env://COSIGN_PRIVATE_KEY --signing-config ohne-dienste.json --bundle bericht/pruefbericht.md.sigstore.json bericht/pruefbericht.md
+
+      - name: Siegel gegen das Siegelmuster der Revision
+        run: cosign verify-blob --key handbuch/schluessel/revision.pub --bundle bericht/pruefbericht.md.sigstore.json --insecure-ignore-tlog=true bericht/pruefbericht.md
+
+      - name: In den Tresor
+        run: rc put --recursive --no-progress bericht/ tresor/nachweise/berichte/${GANG}/
+
+      - name: Lesefassung im Protokoll
+        run: cat bericht/pruefbericht.md

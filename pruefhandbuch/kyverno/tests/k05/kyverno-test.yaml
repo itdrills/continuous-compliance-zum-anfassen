@@ -1,0 +1,29 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: k05
+policies:
+  - ../../k05.yaml
+resources:
+  - belege.yaml
+results:
+  - isValidatingPolicy: true
+    policy: k05-digest
+    kind: Pod
+    resources:
+      - kontobuch/beleg-digest
+      - kontobuch/beleg-tag-und-digest
+    result: pass
+  - isValidatingPolicy: true
+    policy: k05-digest
+    kind: Pod
+    resources:
+      - kontobuch/beleg-latest
+      - kontobuch/beleg-zweiter-container
+    result: fail
+  - isValidatingPolicy: true
+    policy: k05-digest
+    kind: Pod
+    resources:
+      - anderswo/beleg-anderswo
+    result: skip

@@ -1,0 +1,1144 @@
+{
+  "catalog": {
+    "uuid": "18d7d7cf-de1a-5f16-ab46-2aa49196e9ce",
+    "metadata": {
+      "title": "Prüfhandbuch Kontobuch",
+      "last-modified": "2026-12-10T00:00:00+00:00",
+      "version": "0.11.2",
+      "oscal-version": "1.2.1",
+      "props": [
+        {
+          "name": "herausgeber",
+          "ns": "http://werk1:3000/kurs/pruefhandbuch",
+          "value": "Revision"
+        },
+        {
+          "name": "c5",
+          "ns": "http://werk1:3000/kurs/pruefhandbuch",
+          "value": "BSI C5:2020"
+        },
+        {
+          "name": "nis2",
+          "ns": "http://werk1:3000/kurs/pruefhandbuch",
+          "value": "Richtlinie (EU) 2022/2555"
+        },
+        {
+          "name": "iso27001",
+          "ns": "http://werk1:3000/kurs/pruefhandbuch",
+          "value": "ISO/IEC 27001:2022 Anhang A"
+        },
+        {
+          "name": "cra",
+          "ns": "http://werk1:3000/kurs/pruefhandbuch",
+          "value": "Verordnung (EU) 2024/2847"
+        },
+        {
+          "name": "dora",
+          "ns": "http://werk1:3000/kurs/pruefhandbuch",
+          "value": "Verordnung (EU) 2022/2554"
+        }
+      ]
+    },
+    "controls": [
+      {
+        "id": "K-01",
+        "title": "Container laufen nicht privilegiert",
+        "props": [
+          {
+            "name": "eigentuemer",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "produkt"
+          },
+          {
+            "name": "c5",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "OPS-23"
+          },
+          {
+            "name": "nis2",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 21 Abs. 2 lit. e"
+          },
+          {
+            "name": "iso27001",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "A.8.2"
+          },
+          {
+            "name": "iso27001",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "A.8.9"
+          },
+          {
+            "name": "cra",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Anh. I Teil I Nr. 2 lit. b"
+          },
+          {
+            "name": "cra",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Anh. I Teil I Nr. 2 lit. j"
+          },
+          {
+            "name": "dora",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 9 Abs. 4 lit. c"
+          }
+        ],
+        "parts": [
+          {
+            "id": "K-01_smt",
+            "name": "statement",
+            "prose": "Jeder Container des Kontobuchs hat privileged ausdrücklich auf false."
+          },
+          {
+            "id": "K-01_gdn",
+            "name": "guidance",
+            "prose": "Container sollen nur die Rechte haben, die sie brauchen."
+          },
+          {
+            "id": "K-01_mth",
+            "name": "assessment-method",
+            "props": [
+              {
+                "name": "method",
+                "value": "TEST"
+              },
+              {
+                "name": "erwartet",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "0"
+              }
+            ],
+            "prose": "kubectl wait pod -l app=kontobuch -n kontobuch --for=jsonpath='{.spec.containers[0].securityContext.privileged}'=false --timeout=5s"
+          }
+        ]
+      },
+      {
+        "id": "K-02",
+        "title": "Container laufen nicht als root",
+        "props": [
+          {
+            "name": "eigentuemer",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "produkt"
+          },
+          {
+            "name": "c5",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "OPS-23"
+          },
+          {
+            "name": "nis2",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 21 Abs. 2 lit. e"
+          },
+          {
+            "name": "iso27001",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "A.8.2"
+          },
+          {
+            "name": "iso27001",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "A.8.9"
+          },
+          {
+            "name": "cra",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Anh. I Teil I Nr. 2 lit. b"
+          },
+          {
+            "name": "cra",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Anh. I Teil I Nr. 2 lit. k"
+          },
+          {
+            "name": "dora",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 9 Abs. 4 lit. c"
+          }
+        ],
+        "parts": [
+          {
+            "id": "K-02_smt",
+            "name": "statement",
+            "prose": "Jeder Container des Kontobuchs hat runAsNonRoot auf true; Kubernetes startet ihn sonst nicht."
+          },
+          {
+            "id": "K-02_gdn",
+            "name": "guidance",
+            "prose": "Dienste sollen mit minimalen Rechten betrieben werden."
+          },
+          {
+            "id": "K-02_mth",
+            "name": "assessment-method",
+            "props": [
+              {
+                "name": "method",
+                "value": "TEST"
+              },
+              {
+                "name": "erwartet",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "0"
+              }
+            ],
+            "prose": "kubectl wait pod -l app=kontobuch -n kontobuch --for=jsonpath='{.spec.containers[0].securityContext.runAsNonRoot}'=true --timeout=5s"
+          }
+        ]
+      },
+      {
+        "id": "K-03",
+        "title": "Container haben eine Speichergrenze",
+        "props": [
+          {
+            "name": "eigentuemer",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "produkt"
+          },
+          {
+            "name": "c5",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "OPS-03"
+          },
+          {
+            "name": "iso27001",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "A.8.6"
+          },
+          {
+            "name": "cra",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Anh. I Teil I Nr. 2 lit. h"
+          },
+          {
+            "name": "cra",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Anh. I Teil I Nr. 2 lit. i"
+          },
+          {
+            "name": "dora",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 7 lit. c"
+          }
+        ],
+        "parts": [
+          {
+            "id": "K-03_smt",
+            "name": "statement",
+            "prose": "Jeder Container des Kontobuchs hat eine Speichergrenze (resources.limits.memory)."
+          },
+          {
+            "id": "K-03_gdn",
+            "name": "guidance",
+            "prose": "Die Kapazität der Systeme soll gesteuert werden."
+          },
+          {
+            "id": "K-03_mth",
+            "name": "assessment-method",
+            "props": [
+              {
+                "name": "method",
+                "value": "TEST"
+              },
+              {
+                "name": "erwartet",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "0"
+              }
+            ],
+            "prose": "kubectl wait pod -l app=kontobuch -n kontobuch --for=jsonpath='{.spec.containers[0].resources.limits.memory}' --timeout=5s"
+          },
+          {
+            "id": "K-03_hnw",
+            "name": "hinweis",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "prose": "C5 OPS-03 und DORA Art. 7 lit. c sind Interpretation; NIS2 hat keine direkte Entsprechung."
+          }
+        ]
+      },
+      {
+        "id": "K-04",
+        "title": "Images kommen aus dem eigenen Lager",
+        "props": [
+          {
+            "name": "eigentuemer",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "betrieb"
+          },
+          {
+            "name": "c5",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "PSS-11"
+          },
+          {
+            "name": "nis2",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 21 Abs. 2 lit. d"
+          },
+          {
+            "name": "iso27001",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "A.8.19"
+          }
+        ],
+        "parts": [
+          {
+            "id": "K-04_smt",
+            "name": "statement",
+            "prose": "Das Image des Kontobuchs beginnt mit werk1:5000/."
+          },
+          {
+            "id": "K-04_gdn",
+            "name": "guidance",
+            "prose": "Es soll nur freigegebene Software betrieben werden."
+          },
+          {
+            "id": "K-04_mth",
+            "name": "assessment-method",
+            "props": [
+              {
+                "name": "method",
+                "value": "TEST"
+              },
+              {
+                "name": "erwartet",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "0"
+              }
+            ],
+            "prose": "kubectl get pods -l app=kontobuch -n kontobuch -o jsonpath='{.items[0].spec.containers[0].image}' | grep -q '^werk1:5000/'"
+          },
+          {
+            "id": "K-04_hnw",
+            "name": "hinweis",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "prose": "C5 PSS-11 richtet sich an Cloud-Anbieter; hier auf die eigene Plattform übertragen (Interpretation)."
+          }
+        ]
+      },
+      {
+        "id": "K-05",
+        "title": "Images sind per Digest festgelegt",
+        "props": [
+          {
+            "name": "eigentuemer",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "produkt"
+          },
+          {
+            "name": "c5",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "AM-02"
+          },
+          {
+            "name": "c5",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "DEV-08"
+          },
+          {
+            "name": "nis2",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 21 Abs. 2 lit. e"
+          },
+          {
+            "name": "iso27001",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "A.8.9"
+          },
+          {
+            "name": "iso27001",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "A.8.32"
+          },
+          {
+            "name": "cra",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Anh. I Teil I Nr. 2 lit. f"
+          },
+          {
+            "name": "dora",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 9 Abs. 4 lit. e"
+          }
+        ],
+        "parts": [
+          {
+            "id": "K-05_smt",
+            "name": "statement",
+            "prose": "Das Image des Kontobuchs ist mit @sha256:<digest> angegeben, nicht nur mit einem Tag."
+          },
+          {
+            "id": "K-05_gdn",
+            "name": "guidance",
+            "prose": "Es soll nachvollziehbar sein, welche Version im Betrieb läuft."
+          },
+          {
+            "id": "K-05_mth",
+            "name": "assessment-method",
+            "props": [
+              {
+                "name": "method",
+                "value": "TEST"
+              },
+              {
+                "name": "erwartet",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "0"
+              }
+            ],
+            "prose": "kubectl get pods -l app=kontobuch -n kontobuch -o jsonpath='{.items[0].spec.containers[0].image}' | grep -q '@sha256:'"
+          }
+        ]
+      },
+      {
+        "id": "K-06",
+        "title": "Das Lager verlangt eine Anmeldung",
+        "props": [
+          {
+            "name": "eigentuemer",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "betrieb"
+          },
+          {
+            "name": "c5",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "IDM-09"
+          },
+          {
+            "name": "nis2",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 21 Abs. 2 lit. i"
+          },
+          {
+            "name": "iso27001",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "A.5.15"
+          },
+          {
+            "name": "iso27001",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "A.8.5"
+          },
+          {
+            "name": "dora",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 9 Abs. 4 lit. c"
+          },
+          {
+            "name": "dora",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 9 Abs. 4 lit. d"
+          }
+        ],
+        "parts": [
+          {
+            "id": "K-06_smt",
+            "name": "statement",
+            "prose": "Die Registry werk1:5000 antwortet ohne Anmeldung mit HTTP 401; curl -f endet dann mit 22."
+          },
+          {
+            "id": "K-06_gdn",
+            "name": "guidance",
+            "prose": "Zugriffe auf Systeme sollen authentifiziert sein."
+          },
+          {
+            "id": "K-06_mth",
+            "name": "assessment-method",
+            "props": [
+              {
+                "name": "method",
+                "value": "TEST"
+              },
+              {
+                "name": "erwartet",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "22"
+              },
+              {
+                "name": "nicht-pruefbar",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "6"
+              },
+              {
+                "name": "nicht-pruefbar",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "7"
+              },
+              {
+                "name": "nicht-pruefbar",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "28"
+              }
+            ],
+            "prose": "curl -sf -o /dev/null http://werk1:5000/v2/_catalog"
+          }
+        ]
+      },
+      {
+        "id": "K-07",
+        "title": "Das Pipeline-Konto liest keine Geheimnisse des Clusters",
+        "props": [
+          {
+            "name": "eigentuemer",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "betrieb"
+          },
+          {
+            "name": "c5",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "IDM-06"
+          },
+          {
+            "name": "c5",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "OIS-04"
+          },
+          {
+            "name": "nis2",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 21 Abs. 2 lit. i"
+          },
+          {
+            "name": "iso27001",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "A.5.3"
+          },
+          {
+            "name": "iso27001",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "A.8.2"
+          },
+          {
+            "name": "dora",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 9 Abs. 4 lit. c"
+          }
+        ],
+        "parts": [
+          {
+            "id": "K-07_smt",
+            "name": "statement",
+            "prose": "Das Konto runner darf keine Secrets im Namespace kube-system lesen; kubectl auth can-i antwortet no und endet mit 1."
+          },
+          {
+            "id": "K-07_gdn",
+            "name": "guidance",
+            "prose": "Technische Konten sollen nur die Rechte haben, die sie für ihre Aufgabe brauchen."
+          },
+          {
+            "id": "K-07_mth",
+            "name": "assessment-method",
+            "props": [
+              {
+                "name": "method",
+                "value": "TEST"
+              },
+              {
+                "name": "erwartet",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "1"
+              }
+            ],
+            "prose": "sudo -u runner kubectl --kubeconfig /home/runner/.kube/config auth can-i get secrets -n kube-system"
+          }
+        ]
+      },
+      {
+        "id": "K-08",
+        "title": "Die Kubernetes-API ist nicht anonym erreichbar",
+        "props": [
+          {
+            "name": "eigentuemer",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "betrieb"
+          },
+          {
+            "name": "c5",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "IDM-09"
+          },
+          {
+            "name": "nis2",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 21 Abs. 2 lit. i"
+          },
+          {
+            "name": "iso27001",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "A.8.5"
+          },
+          {
+            "name": "dora",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 9 Abs. 4 lit. d"
+          }
+        ],
+        "parts": [
+          {
+            "id": "K-08_smt",
+            "name": "statement",
+            "prose": "Die API auf werk1:6443 antwortet ohne Anmeldung mit HTTP 401; curl -f endet dann mit 22."
+          },
+          {
+            "id": "K-08_gdn",
+            "name": "guidance",
+            "prose": "Zugriffe auf Systeme sollen authentifiziert sein."
+          },
+          {
+            "id": "K-08_mth",
+            "name": "assessment-method",
+            "props": [
+              {
+                "name": "method",
+                "value": "TEST"
+              },
+              {
+                "name": "erwartet",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "22"
+              },
+              {
+                "name": "nicht-pruefbar",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "6"
+              },
+              {
+                "name": "nicht-pruefbar",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "7"
+              },
+              {
+                "name": "nicht-pruefbar",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "28"
+              }
+            ],
+            "prose": "curl -skf -o /dev/null https://werk1:6443/api"
+          }
+        ]
+      },
+      {
+        "id": "K-09",
+        "title": "Die Kubernetes-API schreibt ein Audit-Log",
+        "props": [
+          {
+            "name": "eigentuemer",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "betrieb"
+          },
+          {
+            "name": "c5",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "OPS-10"
+          },
+          {
+            "name": "c5",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "DEV-07"
+          },
+          {
+            "name": "nis2",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 21 Abs. 2 lit. b"
+          },
+          {
+            "name": "iso27001",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "A.8.15"
+          },
+          {
+            "name": "dora",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 10 Abs. 1"
+          }
+        ],
+        "parts": [
+          {
+            "id": "K-09_smt",
+            "name": "statement",
+            "prose": "Die Datei /var/lib/rancher/k3s/server/logs/audit.log auf werk1 existiert und ist nicht leer (geprüft an der Abschrift, die der Gehilfe des Sammlers nach /auditkopie legt)."
+          },
+          {
+            "id": "K-09_gdn",
+            "name": "guidance",
+            "prose": "Änderungen an Systemen sollen nachvollziehbar sein."
+          },
+          {
+            "id": "K-09_mth",
+            "name": "assessment-method",
+            "props": [
+              {
+                "name": "method",
+                "value": "TEST"
+              },
+              {
+                "name": "erwartet",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "0"
+              }
+            ],
+            "prose": "test -s /auditkopie/audit.log"
+          },
+          {
+            "id": "K-09_hnw",
+            "name": "hinweis",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "prose": "NIS2 lit. b und DORA Art. 10 Abs. 1 sind Interpretation (Protokolle als Voraussetzung für Erkennung und Behandlung). Geprüft wird, dass ein Log da ist, nicht was die Audit-Richtlinie erfasst."
+          }
+        ]
+      },
+      {
+        "id": "K-10",
+        "title": "Das Kontobuch antwortet",
+        "props": [
+          {
+            "name": "eigentuemer",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "produkt"
+          },
+          {
+            "name": "c5",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "OPS-02"
+          },
+          {
+            "name": "nis2",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 21 Abs. 2 lit. c"
+          },
+          {
+            "name": "iso27001",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "A.8.16"
+          },
+          {
+            "name": "cra",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Anh. I Teil I Nr. 2 lit. h"
+          },
+          {
+            "name": "dora",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 9 Abs. 1"
+          }
+        ],
+        "parts": [
+          {
+            "id": "K-10_smt",
+            "name": "statement",
+            "prose": "GET http://werk2:30080/gesund antwortet mit HTTP 200; curl -f endet dann mit 0."
+          },
+          {
+            "id": "K-10_gdn",
+            "name": "guidance",
+            "prose": "Die Verfügbarkeit des Dienstes soll überwacht werden."
+          },
+          {
+            "id": "K-10_mth",
+            "name": "assessment-method",
+            "props": [
+              {
+                "name": "method",
+                "value": "TEST"
+              },
+              {
+                "name": "erwartet",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "0"
+              }
+            ],
+            "prose": "curl -sf -o /dev/null http://werk2:30080/gesund"
+          },
+          {
+            "id": "K-10_hnw",
+            "name": "hinweis",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "prose": "C5 OPS-02 und NIS2 lit. c sind Interpretation (Überwachung der Dienstgüte bzw. Aufrechterhaltung des Betriebs)."
+          }
+        ]
+      },
+      {
+        "id": "K-11",
+        "title": "Images sind signiert",
+        "props": [
+          {
+            "name": "eigentuemer",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "produkt"
+          },
+          {
+            "name": "c5",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "DEV-09"
+          },
+          {
+            "name": "nis2",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 21 Abs. 2 lit. d"
+          },
+          {
+            "name": "nis2",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 21 Abs. 2 lit. e"
+          },
+          {
+            "name": "iso27001",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "A.8.32"
+          },
+          {
+            "name": "cra",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Anh. I Teil I Nr. 2 lit. f"
+          },
+          {
+            "name": "dora",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 9 Abs. 4 lit. e"
+          }
+        ],
+        "parts": [
+          {
+            "id": "K-11_smt",
+            "name": "statement",
+            "prose": "Das laufende Image des Kontobuchs trägt eine Signatur, die mit dem Schlüssel aus dem Prüfhandbuch prüfbar ist; cosign verify endet mit 0."
+          },
+          {
+            "id": "K-11_gdn",
+            "name": "guidance",
+            "prose": "Es soll nur Software in Betrieb gehen, die den vorgesehenen Weg genommen hat."
+          },
+          {
+            "id": "K-11_mth",
+            "name": "assessment-method",
+            "props": [
+              {
+                "name": "method",
+                "value": "TEST"
+              },
+              {
+                "name": "erwartet",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "0"
+              },
+              {
+                "name": "nicht-pruefbar",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "1"
+              }
+            ],
+            "prose": "cosign verify --key http://werk1:3000/kurs/pruefhandbuch/raw/tag/v0.2.0/schluessel/kontobuch.pub --allow-http-registry --insecure-ignore-tlog=true $IMAGE"
+          },
+          {
+            "id": "K-11_hnw",
+            "name": "hinweis",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "prose": "$IMAGE ist das Image des laufenden Pods mit Digest (wie bei K-05 abgefragt). Signatur als Freigabe nach DEV-09 ist Interpretation."
+          }
+        ]
+      },
+      {
+        "id": "K-12",
+        "title": "Images haben keine kritische Schwachstelle mit verfügbarer Korrektur",
+        "props": [
+          {
+            "name": "eigentuemer",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "produkt"
+          },
+          {
+            "name": "c5",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "OPS-22"
+          },
+          {
+            "name": "nis2",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 21 Abs. 2 lit. e"
+          },
+          {
+            "name": "iso27001",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "A.8.8"
+          },
+          {
+            "name": "cra",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Anh. I Teil I Nr. 2 lit. a"
+          },
+          {
+            "name": "dora",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 9 Abs. 4 lit. f"
+          }
+        ],
+        "parts": [
+          {
+            "id": "K-12_smt",
+            "name": "statement",
+            "prose": "Trivy findet im laufenden Image keine Schwachstelle der Stufe CRITICAL, für die es eine korrigierte Version gibt; trivy endet dann mit 0 (3 = Befund, 1 = Prüfung nicht möglich)."
+          },
+          {
+            "id": "K-12_gdn",
+            "name": "guidance",
+            "prose": "Bekannte Schwachstellen sollen erkannt und zeitnah behoben werden."
+          },
+          {
+            "id": "K-12_mth",
+            "name": "assessment-method",
+            "props": [
+              {
+                "name": "method",
+                "value": "TEST"
+              },
+              {
+                "name": "erwartet",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "0"
+              },
+              {
+                "name": "nicht-pruefbar",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "1"
+              }
+            ],
+            "prose": "trivy image --image-src remote --insecure --scanners vuln --severity CRITICAL --ignore-unfixed --exit-code 3 --quiet $IMAGE"
+          },
+          {
+            "id": "K-12_hnw",
+            "name": "hinweis",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "prose": "Schwelle CRITICAL mit Korrektur ist eine Festlegung der Revision; HIGH wird berichtet, nicht gesperrt. DORA lit. f (Patches und Aktualisierungen) ist Interpretation."
+          }
+        ]
+      },
+      {
+        "id": "K-13",
+        "title": "Zu jedem Image gibt es eine signierte Stückliste",
+        "props": [
+          {
+            "name": "eigentuemer",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "produkt"
+          },
+          {
+            "name": "c5",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "AM-01"
+          },
+          {
+            "name": "nis2",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 21 Abs. 2 lit. d"
+          },
+          {
+            "name": "iso27001",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "A.5.9"
+          },
+          {
+            "name": "cra",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Anh. I Teil II Nr. 1"
+          },
+          {
+            "name": "dora",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 8 Abs. 1"
+          }
+        ],
+        "parts": [
+          {
+            "id": "K-13_smt",
+            "name": "statement",
+            "prose": "Am laufenden Image hängt eine SBOM im Format SPDX, signiert mit dem Schlüssel aus dem Prüfhandbuch; cosign verify-attestation endet mit 0."
+          },
+          {
+            "id": "K-13_gdn",
+            "name": "guidance",
+            "prose": "Die Bestandteile der Software sollen bekannt und dokumentiert sein."
+          },
+          {
+            "id": "K-13_mth",
+            "name": "assessment-method",
+            "props": [
+              {
+                "name": "method",
+                "value": "TEST"
+              },
+              {
+                "name": "erwartet",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "0"
+              }
+            ],
+            "prose": "cosign verify-attestation --key http://werk1:3000/kurs/pruefhandbuch/raw/tag/v0.2.0/schluessel/kontobuch.pub --allow-http-registry --insecure-ignore-tlog=true --type spdxjson $IMAGE"
+          },
+          {
+            "id": "K-13_hnw",
+            "name": "hinweis",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "prose": "C5 AM-01, ISO A.5.9 und DORA Art. 8 Abs. 1 sind Interpretation (Stückliste als Inventar der Softwarebestandteile). Kein nicht_pruefbar - cosign verify-attestation endet bei fehlender Stückliste und bei Fehlern gleich mit 1; im Zweifel nicht erfüllt."
+          }
+        ]
+      },
+      {
+        "id": "K-14",
+        "title": "Das Kontobuch wird nur über die Pipeline geändert",
+        "props": [
+          {
+            "name": "eigentuemer",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "betrieb"
+          },
+          {
+            "name": "c5",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "DEV-09"
+          },
+          {
+            "name": "nis2",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 21 Abs. 2 lit. e"
+          },
+          {
+            "name": "iso27001",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "A.8.9"
+          },
+          {
+            "name": "iso27001",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "A.8.32"
+          },
+          {
+            "name": "cra",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Anh. I Teil I Nr. 2 lit. f"
+          },
+          {
+            "name": "dora",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 9 Abs. 4 lit. e"
+          }
+        ],
+        "parts": [
+          {
+            "id": "K-14_smt",
+            "name": "statement",
+            "prose": "Das Deployment des Kontobuchs hat außer Helm (Auslieferung der Pipeline, Operation Apply) niemand geändert; Statusmeldungen zählen nicht."
+          },
+          {
+            "id": "K-14_gdn",
+            "name": "guidance",
+            "prose": "Änderungen am Betrieb sollen nur auf dem freigegebenen Weg erfolgen."
+          },
+          {
+            "id": "K-14_mth",
+            "name": "assessment-method",
+            "props": [
+              {
+                "name": "method",
+                "value": "TEST"
+              },
+              {
+                "name": "erwartet",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "0"
+              },
+              {
+                "name": "nicht-pruefbar",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "4"
+              },
+              {
+                "name": "nicht-pruefbar",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "5"
+              }
+            ],
+            "prose": "kubectl get deployment kontobuch -n kontobuch --show-managed-fields -o json | jq -ec '[.metadata.managedFields[] | select(.subresource != \"status\") | .manager + \" \" + .operation] | unique - [\"helm Apply\"] | ., length == 0'"
+          },
+          {
+            "id": "K-14_hnw",
+            "name": "hinweis",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "prose": "Prüft die Feldverwalter (managedFields), nicht die Werte. Helm von Hand und ein vollständiges Manifest mit --server-side --field-manager=helm fallen nicht auf - das zeigt nur das Audit-Log (K-09). Nur das Deployment; Service und Datenträger prüft die Kontrolle nicht. C5 DEV-09 und CRA lit. f sind Interpretation."
+          }
+        ]
+      },
+      {
+        "id": "K-15",
+        "title": "Keine Ausnahme ist abgelaufen",
+        "props": [
+          {
+            "name": "eigentuemer",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "betrieb"
+          },
+          {
+            "name": "c5",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "SP-03"
+          },
+          {
+            "name": "nis2",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "Art. 21 Abs. 2 lit. f"
+          },
+          {
+            "name": "iso27001",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "value": "A.5.36"
+          }
+        ],
+        "parts": [
+          {
+            "id": "K-15_smt",
+            "name": "statement",
+            "prose": "Im Ausnahmeregister (ausnahmen.yaml) der geprüften Ausgabe hat keine offene Ausnahme ein gilt_bis in der Vergangenheit."
+          },
+          {
+            "id": "K-15_gdn",
+            "name": "guidance",
+            "prose": "Abweichungen von Kontrollen sollen genehmigt, dokumentiert und zeitlich befristet sein."
+          },
+          {
+            "id": "K-15_mth",
+            "name": "assessment-method",
+            "props": [
+              {
+                "name": "method",
+                "value": "TEST"
+              },
+              {
+                "name": "erwartet",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "0"
+              },
+              {
+                "name": "nicht-pruefbar",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "4"
+              },
+              {
+                "name": "nicht-pruefbar",
+                "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                "value": "5"
+              }
+            ],
+            "prose": "curl -sf \"$FORGEJO/kurs/pruefhandbuch/raw/tag/$PRUEFHANDBUCH/ausnahmen.yaml\" | yq -ec '(now | todate) as $jetzt | [.ausnahmen[] | select(.status == \"offen\")] | map({id, kontrolle, gilt_bis}), (map(select(.gilt_bis <= $jetzt) | .id) | ., length == 0)'"
+          },
+          {
+            "id": "K-15_hnw",
+            "name": "hinweis",
+            "ns": "http://werk1:3000/kurs/pruefhandbuch",
+            "prose": "$FORGEJO und $PRUEFHANDBUCH setzt der Sammler. Prüft Ablauf und Status im Register, nicht ob jede PolicyException im Cluster im Register steht. NIS2 lit. f und ISO A.5.36 sind Interpretation."
+          }
+        ]
+      }
+    ]
+  }
+}

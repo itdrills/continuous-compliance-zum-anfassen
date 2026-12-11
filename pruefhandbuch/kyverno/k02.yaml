@@ -1,0 +1,32 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: k02-kein-root
+  labels:
+    pruefhandbuch/kontrolle: K-02
+  annotations:
+    pruefhandbuch/titel: Container laufen nicht als root
+spec:
+  validationActions:
+    - Deny
+  evaluation:
+    background:
+      enabled: true
+  matchConstraints:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: kontobuch
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods]
+  validations:
+    - expression: >-
+        object.spec.containers.all(c,
+          c.?securityContext.?runAsNonRoot.orValue(false) == true)
+      messageExpression: >-
+        'K-02: Container ' +
+        object.spec.containers.filter(c,
+          c.?securityContext.?runAsNonRoot.orValue(false) != true).map(c, c.name).join(', ') +
+        ' hat runAsNonRoot nicht auf true'

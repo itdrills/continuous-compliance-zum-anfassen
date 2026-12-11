@@ -1,0 +1,70 @@
+name: ausliefern
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  IMAGE: werk1:5000/kontobuch
+  PRUEFHANDBUCH: v0.2.0
+
+jobs:
+  pruefen-und-ausliefern:
+    runs-on: werk1
+    steps:
+      - name: Quellcode holen
+        run: git clone --depth 1 ${{ forgejo.server_url }}/${{ forgejo.repository }}.git quelle
+
+      - name: Prüfhandbuch holen
+        run: git clone --depth 1 --branch ${PRUEFHANDBUCH} ${{ forgejo.server_url }}/kurs/pruefhandbuch.git pruefhandbuch
+
+      - name: Image bauen
+        run: podman build -t ${IMAGE}:latest quelle
+
+      - name: Image ins Lager
+        run: podman push --digestfile digest.txt ${IMAGE}:latest
+
+      - name: Digest festhalten
+        run: echo "DIGEST=$(cat digest.txt)" >> ${FORGEJO_ENV}
+
+      - name: Chart rendern
+        run: helm template kontobuch quelle/chart --namespace kontobuch --set image.digest=${DIGEST} --output-dir gerendert
+
+      - name: "Prüfung K-01 K-02 K-03 K-05: Chart"
+        run: conftest test gerendert --policy pruefhandbuch/regeln --all-namespaces
+
+      - name: "Prüfung K-12: Schwachstellen"
+        run: trivy image --image-src remote --insecure --scanners vuln --severity CRITICAL --ignore-unfixed --exit-code 3 --no-progress ${IMAGE}@${DIGEST}
+
+      - name: "Nachweis K-13: Stückliste erzeugen"
+        env:
+          SYFT_REGISTRY_INSECURE_USE_HTTP: "true"
+        run: syft scan registry:${IMAGE}@${DIGEST} -o spdx-json=sbom.spdx.json
+
+      - name: Ohne externe Dienste signieren
+        run: cosign signing-config create --out ohne-dienste.json
+
+      - name: "Nachweis K-11: Image signieren"
+        env:
+          COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
+          COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+        run: cosign sign --key env://COSIGN_PRIVATE_KEY --signing-config ohne-dienste.json --allow-http-registry ${IMAGE}@${DIGEST}
+
+      - name: "Nachweis K-13: Stückliste signiert anheften"
+        env:
+          COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
+          COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+        run: cosign attest --key env://COSIGN_PRIVATE_KEY --signing-config ohne-dienste.json --allow-http-registry --type spdxjson --predicate sbom.spdx.json ${IMAGE}@${DIGEST}
+
+      - name: "Prüfung K-11: Signatur gegen den Schlüssel der Revision"
+        run: cosign verify --key pruefhandbuch/schluessel/kontobuch.pub --allow-http-registry --insecure-ignore-tlog=true ${IMAGE}@${DIGEST}
+
+      - name: Ausliefern
+        run: >-
+          helm upgrade --install kontobuch quelle/chart
+          --namespace kontobuch --create-namespace
+          --set image.digest=${DIGEST}
+          --set build=${{ forgejo.sha }}
+          --force-conflicts
+          --wait --timeout 5m

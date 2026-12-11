@@ -1,0 +1,15 @@
+[Unit]
+Description=Forgejo – Git und Pipelines des Prüflabors
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=git
+Group=git
+WorkingDirectory=/var/lib/forgejo
+Environment=USER=git HOME=/var/lib/forgejo FORGEJO_WORK_DIR=/var/lib/forgejo
+ExecStart=/usr/local/bin/forgejo web --config /etc/forgejo/app.ini
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

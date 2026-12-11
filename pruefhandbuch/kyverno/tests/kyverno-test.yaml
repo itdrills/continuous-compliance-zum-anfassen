@@ -1,0 +1,65 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: k01-bis-k03
+policies:
+  - ../k01.yaml
+  - ../k02.yaml
+  - ../k03.yaml
+resources:
+  - belege.yaml
+results:
+  - isValidatingPolicy: true
+    policy: k01-nicht-privilegiert
+    kind: Pod
+    resources:
+      - kontobuch/beleg-gut
+      - kontobuch/beleg-root
+      - kontobuch/beleg-nur-cpu
+    result: pass
+  - isValidatingPolicy: true
+    policy: k01-nicht-privilegiert
+    kind: Pod
+    resources:
+      - kontobuch/beleg-privilegiert
+      - kontobuch/beleg-ohne-angaben
+      - kontobuch/beleg-zweiter-container
+    result: fail
+  - isValidatingPolicy: true
+    policy: k01-nicht-privilegiert
+    kind: Pod
+    resources:
+      - anderswo/beleg-anderswo
+    result: skip
+  - isValidatingPolicy: true
+    policy: k02-kein-root
+    kind: Pod
+    resources:
+      - kontobuch/beleg-gut
+      - kontobuch/beleg-privilegiert
+      - kontobuch/beleg-nur-cpu
+    result: pass
+  - isValidatingPolicy: true
+    policy: k02-kein-root
+    kind: Pod
+    resources:
+      - kontobuch/beleg-root
+      - kontobuch/beleg-ohne-angaben
+      - kontobuch/beleg-zweiter-container
+    result: fail
+  - isValidatingPolicy: true
+    policy: k03-speichergrenze
+    kind: Pod
+    resources:
+      - kontobuch/beleg-gut
+      - kontobuch/beleg-privilegiert
+      - kontobuch/beleg-root
+    result: pass
+  - isValidatingPolicy: true
+    policy: k03-speichergrenze
+    kind: Pod
+    resources:
+      - kontobuch/beleg-nur-cpu
+      - kontobuch/beleg-ohne-angaben
+      - kontobuch/beleg-zweiter-container
+    result: fail

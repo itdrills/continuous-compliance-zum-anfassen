@@ -1,0 +1,186 @@
+{
+  "component-definition": {
+    "uuid": "45f320f3-dbbe-51bd-bef5-eabea4dd3077",
+    "metadata": {
+      "title": "Umsetzung der Kontrollen: Prüfhandbuch Kontobuch",
+      "last-modified": "2026-12-10T00:00:00+00:00",
+      "version": "0.11.2",
+      "oscal-version": "1.2.1",
+      "props": [
+        {
+          "name": "herausgeber",
+          "ns": "http://werk1:3000/kurs/pruefhandbuch",
+          "value": "Revision"
+        }
+      ]
+    },
+    "components": [
+      {
+        "uuid": "c33aa901-812d-50d7-80d6-f01f5a663a53",
+        "type": "validation",
+        "title": "Rego-Regeln (conftest)",
+        "description": "Die Pipeline des Kontobuchs prüft damit die Helm-Ausgabe vor dem Ausliefern.",
+        "control-implementations": [
+          {
+            "uuid": "441bf846-f20d-5e3d-98c6-da05f27ca325",
+            "source": "../../catalogs/kontrollkatalog/catalog.json",
+            "description": "Kontrollen des Prüfhandbuchs, umgesetzt durch Rego-Regeln (conftest)",
+            "implemented-requirements": [
+              {
+                "uuid": "241e9d20-e5e6-5f19-bf85-1742d4331acd",
+                "control-id": "K-01",
+                "description": "Jeder Container eines Deployments hat securityContext.privileged ausdrücklich auf false.",
+                "props": [
+                  {
+                    "name": "regel",
+                    "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                    "value": "k01"
+                  },
+                  {
+                    "name": "datei",
+                    "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                    "value": "regeln/k01.rego"
+                  }
+                ]
+              },
+              {
+                "uuid": "8c6948e7-647a-54f6-90ac-5503bba9f5dd",
+                "control-id": "K-02",
+                "description": "Jeder Container eines Deployments hat securityContext.runAsNonRoot auf true.",
+                "props": [
+                  {
+                    "name": "regel",
+                    "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                    "value": "k02"
+                  },
+                  {
+                    "name": "datei",
+                    "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                    "value": "regeln/k02.rego"
+                  }
+                ]
+              },
+              {
+                "uuid": "a117f12b-bf8b-59bb-b086-c7cc5c108554",
+                "control-id": "K-03",
+                "description": "Jeder Container eines Deployments hat resources.limits.memory.",
+                "props": [
+                  {
+                    "name": "regel",
+                    "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                    "value": "k03"
+                  },
+                  {
+                    "name": "datei",
+                    "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                    "value": "regeln/k03.rego"
+                  }
+                ]
+              },
+              {
+                "uuid": "ec084cde-3e84-57c5-9461-cffed0952cac",
+                "control-id": "K-05",
+                "description": "Jeder Container eines Deployments nennt sein Image mit @sha256:<digest>.",
+                "props": [
+                  {
+                    "name": "regel",
+                    "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                    "value": "k05"
+                  },
+                  {
+                    "name": "datei",
+                    "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                    "value": "regeln/k05.rego"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "c7eaae2b-dc6f-53cc-b05b-9ddfb2c9716d",
+        "type": "validation",
+        "title": "Kyverno-Richtlinien",
+        "description": "Kyverno prüft damit im Cluster jeden neuen Pod und berichtet über laufende.",
+        "control-implementations": [
+          {
+            "uuid": "0b627eb1-b9c3-518e-b3d7-186eabb4d31c",
+            "source": "../../catalogs/kontrollkatalog/catalog.json",
+            "description": "Kontrollen des Prüfhandbuchs, umgesetzt durch Kyverno-Richtlinien",
+            "implemented-requirements": [
+              {
+                "uuid": "c32feaf0-a32b-527b-8b68-90621c9329d1",
+                "control-id": "K-01",
+                "description": "Container laufen nicht privilegiert (Wirkung: Deny)",
+                "props": [
+                  {
+                    "name": "regel",
+                    "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                    "value": "k01-nicht-privilegiert"
+                  },
+                  {
+                    "name": "datei",
+                    "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                    "value": "kyverno/k01.yaml"
+                  }
+                ]
+              },
+              {
+                "uuid": "ab1ea660-d2d8-569d-87a0-5fcb4d22c608",
+                "control-id": "K-02",
+                "description": "Container laufen nicht als root (Wirkung: Deny)",
+                "props": [
+                  {
+                    "name": "regel",
+                    "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                    "value": "k02-kein-root"
+                  },
+                  {
+                    "name": "datei",
+                    "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                    "value": "kyverno/k02.yaml"
+                  }
+                ]
+              },
+              {
+                "uuid": "b663a0ce-8550-5168-a2ef-154bd1cbc2aa",
+                "control-id": "K-03",
+                "description": "Container haben eine Speichergrenze (Wirkung: Deny)",
+                "props": [
+                  {
+                    "name": "regel",
+                    "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                    "value": "k03-speichergrenze"
+                  },
+                  {
+                    "name": "datei",
+                    "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                    "value": "kyverno/k03.yaml"
+                  }
+                ]
+              },
+              {
+                "uuid": "b9578f6b-69a7-5734-801f-25f52c9f583a",
+                "control-id": "K-05",
+                "description": "Images sind per Digest festgelegt (Wirkung: Deny)",
+                "props": [
+                  {
+                    "name": "regel",
+                    "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                    "value": "k05-digest"
+                  },
+                  {
+                    "name": "datei",
+                    "ns": "http://werk1:3000/kurs/pruefhandbuch",
+                    "value": "kyverno/k05.yaml"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

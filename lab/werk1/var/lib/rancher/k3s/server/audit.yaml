@@ -1,0 +1,38 @@
+# Hausordnung des Pförtners: was die Kubernetes-API ins Audit-Log schreibt.
+# Die Regeln gelten von oben nach unten; die erste passende entscheidet.
+apiVersion: audit.k8s.io/v1
+kind: Policy
+omitStages:
+  - RequestReceived
+rules:
+  # 1. Geheimnisse: wer, wann, welches – nie der Inhalt
+  - level: Metadata
+    resources:
+      - group: ""
+        resources: ["secrets"]
+  # 2. Herzschläge und Ereignismeldungen: nicht notieren
+  - level: None
+    resources:
+      - group: "coordination.k8s.io"
+        resources: ["leases"]
+      - group: ""
+        resources: ["events"]
+      - group: "events.k8s.io"
+        resources: ["events"]
+  # 3. Rückfragen „Darf ich?“ und „Wer ist das?“: ändern nichts, nicht notieren
+  - level: None
+    resources:
+      - group: "authorization.k8s.io"
+      - group: "authentication.k8s.io"
+  # 4. Lesen: nicht notieren
+  - level: None
+    verbs: ["get", "list", "watch"]
+  # 5. Änderungen an Kontobuch und Revision, an Richtlinien und Rechten: mit dem Auftrag
+  - level: Request
+    namespaces: ["kontobuch", "revision"]
+  - level: Request
+    resources:
+      - group: "policies.kyverno.io"
+      - group: "rbac.authorization.k8s.io"
+  # 6. Alle übrigen Änderungen: wer, wann, was – ohne Inhalt
+  - level: Metadata

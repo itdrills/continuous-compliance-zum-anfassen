@@ -1,0 +1,14 @@
+[Unit]
+Description=RustFS – Nachweisablage des Prüflabors
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=rustfs
+Group=rustfs
+EnvironmentFile=/etc/rustfs/rustfs.env
+ExecStart=/usr/local/bin/rustfs server
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

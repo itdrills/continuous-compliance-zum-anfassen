@@ -1,0 +1,2 @@
+# abgeleitete Dateien (aufgelöste Profile) nicht einchecken
+dist/**/*.json

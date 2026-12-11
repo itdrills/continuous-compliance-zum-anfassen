@@ -1,0 +1,15 @@
+[Unit]
+Description=Forgejo Runner – führt die Pipelines des Prüflabors aus
+After=network-online.target forgejo.service
+Wants=network-online.target
+
+[Service]
+User=runner
+Group=runner
+WorkingDirectory=/home/runner
+Environment=XDG_RUNTIME_DIR=/run/user/1001
+ExecStart=/usr/local/bin/forgejo-runner daemon --config /etc/forgejo-runner/config.yaml
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

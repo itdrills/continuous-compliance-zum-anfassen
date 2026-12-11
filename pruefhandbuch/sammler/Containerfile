@@ -1,0 +1,40 @@
+# Werkzeugkasten des Sammlers: kubectl, cosign, trivy (geprüft) + curl, jq, yq
+FROM docker.io/library/debian:13-slim AS werkzeuge
+
+ARG KUBECTL=v1.37.3
+ARG COSIGN=v3.1.6
+ARG TRIVY=0.77.0
+ARG TARGETARCH
+ARG TARCH=64bit
+
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates
+WORKDIR /bau
+
+RUN curl -fsSLO https://dl.k8s.io/release/${KUBECTL}/bin/linux/${TARGETARCH}/kubectl
+RUN curl -fsSLO https://dl.k8s.io/release/${KUBECTL}/bin/linux/${TARGETARCH}/kubectl.sha256
+RUN echo "$(cat kubectl.sha256)  kubectl" | sha256sum --check
+
+RUN curl -fsSLO https://github.com/sigstore/cosign/releases/download/${COSIGN}/cosign-linux-${TARGETARCH}
+RUN curl -fsSLO https://github.com/sigstore/cosign/releases/download/${COSIGN}/cosign_checksums.txt
+RUN sha256sum --check --ignore-missing cosign_checksums.txt
+
+RUN curl -fsSLO https://github.com/aquasecurity/trivy/releases/download/v${TRIVY}/trivy_${TRIVY}_Linux-${TARCH}.tar.gz
+RUN curl -fsSLO https://github.com/aquasecurity/trivy/releases/download/v${TRIVY}/trivy_${TRIVY}_checksums.txt
+RUN sha256sum --check --ignore-missing trivy_${TRIVY}_checksums.txt
+RUN tar -xzf trivy_${TRIVY}_Linux-${TARCH}.tar.gz trivy
+
+RUN install -m 755 kubectl /usr/local/bin/kubectl
+RUN install -m 755 cosign-linux-${TARGETARCH} /usr/local/bin/cosign
+RUN install -m 755 trivy /usr/local/bin/trivy
+
+FROM docker.io/library/debian:13-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates jq yq && rm -rf /var/lib/apt/lists/*
+COPY --from=werkzeuge /usr/local/bin/ /usr/local/bin/
+COPY --chmod=755 sammeln.sh /usr/local/bin/sammeln
+COPY --chmod=644 befund.jq /usr/local/share/sammler/befund.jq
+RUN useradd --uid 10002 --user-group --create-home --shell /usr/sbin/nologin sammler
+
+USER 10002
+WORKDIR /home/sammler
+ENTRYPOINT ["/usr/local/bin/sammeln"]
