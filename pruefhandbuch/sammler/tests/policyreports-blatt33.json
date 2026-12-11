@@ -1,0 +1,1204 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "wgpolicyk8s.io/v1alpha2",
+            "kind": "PolicyReport",
+            "metadata": {
+                "creationTimestamp": "2026-12-10T13:53:19Z",
+                "generation": 9,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "kyverno"
+                },
+                "name": "05913be5-7228-4e05-bb90-58b6c724f79d",
+                "namespace": "kontobuch",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "v1",
+                        "kind": "Pod",
+                        "name": "kontobuch-6fb5944bdb-fdg6g",
+                        "uid": "05913be5-7228-4e05-bb90-58b6c724f79d"
+                    }
+                ],
+                "resourceVersion": "338194",
+                "uid": "94567663-9063-41eb-a50c-55c65e89f418"
+            },
+            "results": [
+                {
+                    "message": "success",
+                    "policy": "k01-nicht-privilegiert",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 525081629,
+                        "seconds": 1796920602
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k02-kein-root",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 643255824,
+                        "seconds": 1796920602
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k03-speichergrenze",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 409023005,
+                        "seconds": 1796920602
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k05-digest",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 489297223,
+                        "seconds": 1796920602
+                    }
+                }
+            ],
+            "scope": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "kontobuch-6fb5944bdb-fdg6g",
+                "namespace": "kontobuch",
+                "uid": "05913be5-7228-4e05-bb90-58b6c724f79d"
+            },
+            "summary": {
+                "error": 0,
+                "fail": 0,
+                "pass": 4,
+                "skip": 0,
+                "warn": 0
+            }
+        },
+        {
+            "apiVersion": "wgpolicyk8s.io/v1alpha2",
+            "kind": "PolicyReport",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T12:22:00Z",
+                "generation": 40,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "kyverno"
+                },
+                "name": "1548b2cf-74f7-48b8-85dc-3570fc1b4dbb",
+                "namespace": "kontobuch",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "kind": "ReplicaSet",
+                        "name": "kontobuch-96584c6c4",
+                        "uid": "1548b2cf-74f7-48b8-85dc-3570fc1b4dbb"
+                    }
+                ],
+                "resourceVersion": "338258",
+                "uid": "e276d51c-b1d0-4e41-8ca9-c0ae1757ac6d"
+            },
+            "results": [
+                {
+                    "message": "success",
+                    "policy": "k01-nicht-privilegiert",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 690813371,
+                        "seconds": 1796920606
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k02-kein-root",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 817085562,
+                        "seconds": 1796920606
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k03-speichergrenze",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 899854361,
+                        "seconds": 1796920606
+                    }
+                },
+                {
+                    "message": "K-05: Container kontobuch (werk1:5000/kontobuch:latest) hat kein Image mit Digest",
+                    "policy": "k05-digest",
+                    "properties": {
+                        "cel.validationIndex": "0",
+                        "process": "background scan"
+                    },
+                    "result": "fail",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 995630928,
+                        "seconds": 1796920606
+                    }
+                }
+            ],
+            "scope": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "kontobuch-96584c6c4",
+                "namespace": "kontobuch",
+                "uid": "1548b2cf-74f7-48b8-85dc-3570fc1b4dbb"
+            },
+            "summary": {
+                "error": 0,
+                "fail": 1,
+                "pass": 3,
+                "skip": 0,
+                "warn": 0
+            }
+        },
+        {
+            "apiVersion": "wgpolicyk8s.io/v1alpha2",
+            "kind": "PolicyReport",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T11:09:39Z",
+                "generation": 46,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "kyverno"
+                },
+                "name": "162016df-0552-4812-88cd-23d1495f8fdc",
+                "namespace": "kontobuch",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "kind": "ReplicaSet",
+                        "name": "kontobuch-bc79f84f",
+                        "uid": "162016df-0552-4812-88cd-23d1495f8fdc"
+                    }
+                ],
+                "resourceVersion": "338286",
+                "uid": "81677aec-48f1-4986-aa43-37c779a34180"
+            },
+            "results": [
+                {
+                    "message": "K-01: Container kontobuch hat privileged nicht ausdrücklich auf false",
+                    "policy": "k01-nicht-privilegiert",
+                    "properties": {
+                        "cel.validationIndex": "0",
+                        "process": "background scan"
+                    },
+                    "result": "fail",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 101132341,
+                        "seconds": 1796920608
+                    }
+                },
+                {
+                    "message": "K-02: Container kontobuch hat runAsNonRoot nicht auf true",
+                    "policy": "k02-kein-root",
+                    "properties": {
+                        "cel.validationIndex": "0",
+                        "process": "background scan"
+                    },
+                    "result": "fail",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 251287260,
+                        "seconds": 1796920608
+                    }
+                },
+                {
+                    "message": "K-03: Container kontobuch hat keine Speichergrenze (resources.limits.memory)",
+                    "policy": "k03-speichergrenze",
+                    "properties": {
+                        "cel.validationIndex": "0",
+                        "process": "background scan"
+                    },
+                    "result": "fail",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 281963842,
+                        "seconds": 1796920608
+                    }
+                },
+                {
+                    "message": "K-05: Container kontobuch (werk1:5000/kontobuch:latest) hat kein Image mit Digest",
+                    "policy": "k05-digest",
+                    "properties": {
+                        "cel.validationIndex": "0",
+                        "process": "background scan"
+                    },
+                    "result": "fail",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 349773108,
+                        "seconds": 1796920608
+                    }
+                }
+            ],
+            "scope": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "kontobuch-bc79f84f",
+                "namespace": "kontobuch",
+                "uid": "162016df-0552-4812-88cd-23d1495f8fdc"
+            },
+            "summary": {
+                "error": 0,
+                "fail": 4,
+                "pass": 0,
+                "skip": 0,
+                "warn": 0
+            }
+        },
+        {
+            "apiVersion": "wgpolicyk8s.io/v1alpha2",
+            "kind": "PolicyReport",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T12:15:07Z",
+                "generation": 43,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "kyverno"
+                },
+                "name": "19340770-3c19-454f-8cd5-0570c35ff6ab",
+                "namespace": "kontobuch",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "kind": "ReplicaSet",
+                        "name": "kontobuch-8b9cccb76",
+                        "uid": "19340770-3c19-454f-8cd5-0570c35ff6ab"
+                    }
+                ],
+                "resourceVersion": "338295",
+                "uid": "9c0611ca-74b4-451a-98a9-2f39141b2cdf"
+            },
+            "results": [
+                {
+                    "message": "success",
+                    "policy": "k01-nicht-privilegiert",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 928475155,
+                        "seconds": 1796920608
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k02-kein-root",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 52546816,
+                        "seconds": 1796920609
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k03-speichergrenze",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 85268365,
+                        "seconds": 1796920609
+                    }
+                },
+                {
+                    "message": "K-05: Container kontobuch (werk1:5000/kontobuch:latest) hat kein Image mit Digest",
+                    "policy": "k05-digest",
+                    "properties": {
+                        "cel.validationIndex": "0",
+                        "process": "background scan"
+                    },
+                    "result": "fail",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 845255504,
+                        "seconds": 1796920608
+                    }
+                }
+            ],
+            "scope": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "kontobuch-8b9cccb76",
+                "namespace": "kontobuch",
+                "uid": "19340770-3c19-454f-8cd5-0570c35ff6ab"
+            },
+            "summary": {
+                "error": 0,
+                "fail": 1,
+                "pass": 3,
+                "skip": 0,
+                "warn": 0
+            }
+        },
+        {
+            "apiVersion": "wgpolicyk8s.io/v1alpha2",
+            "kind": "PolicyReport",
+            "metadata": {
+                "creationTimestamp": "2026-12-10T13:52:53Z",
+                "generation": 11,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "kyverno"
+                },
+                "name": "38e780fe-e40b-4663-b548-ee5dc22bec99",
+                "namespace": "kontobuch",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "kind": "ReplicaSet",
+                        "name": "kontobuch-669b6f6755",
+                        "uid": "38e780fe-e40b-4663-b548-ee5dc22bec99"
+                    }
+                ],
+                "resourceVersion": "338291",
+                "uid": "b7c20972-d08b-4924-8958-380de11559c4"
+            },
+            "results": [
+                {
+                    "message": "success",
+                    "policy": "k01-nicht-privilegiert",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 509596617,
+                        "seconds": 1796920608
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k02-kein-root",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 702389330,
+                        "seconds": 1796920608
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k03-speichergrenze",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 745914978,
+                        "seconds": 1796920608
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k05-digest",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 430158676,
+                        "seconds": 1796920608
+                    }
+                }
+            ],
+            "scope": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "kontobuch-669b6f6755",
+                "namespace": "kontobuch",
+                "uid": "38e780fe-e40b-4663-b548-ee5dc22bec99"
+            },
+            "summary": {
+                "error": 0,
+                "fail": 0,
+                "pass": 4,
+                "skip": 0,
+                "warn": 0
+            }
+        },
+        {
+            "apiVersion": "wgpolicyk8s.io/v1alpha2",
+            "kind": "PolicyReport",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T11:09:38Z",
+                "generation": 52,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "kyverno"
+                },
+                "name": "60b95859-2a3c-45ae-9a0a-6503aeffc06d",
+                "namespace": "kontobuch",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "kind": "Deployment",
+                        "name": "kontobuch",
+                        "uid": "60b95859-2a3c-45ae-9a0a-6503aeffc06d"
+                    }
+                ],
+                "resourceVersion": "338211",
+                "uid": "7490f6dd-dada-4154-a98c-5df3115aaceb"
+            },
+            "results": [
+                {
+                    "message": "success",
+                    "policy": "k01-nicht-privilegiert",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 449625585,
+                        "seconds": 1796920605
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k02-kein-root",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 580167669,
+                        "seconds": 1796920605
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k03-speichergrenze",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 292672585,
+                        "seconds": 1796920605
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k05-digest",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 392518171,
+                        "seconds": 1796920605
+                    }
+                }
+            ],
+            "scope": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "name": "kontobuch",
+                "namespace": "kontobuch",
+                "uid": "60b95859-2a3c-45ae-9a0a-6503aeffc06d"
+            },
+            "summary": {
+                "error": 0,
+                "fail": 0,
+                "pass": 4,
+                "skip": 0,
+                "warn": 0
+            }
+        },
+        {
+            "apiVersion": "wgpolicyk8s.io/v1alpha2",
+            "kind": "PolicyReport",
+            "metadata": {
+                "creationTimestamp": "2026-12-10T16:34:15Z",
+                "generation": 3,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "kyverno"
+                },
+                "name": "80f587ac-6835-473a-ac54-3fd28cdd905c",
+                "namespace": "kontobuch",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "v1",
+                        "kind": "Pod",
+                        "name": "werkzeug",
+                        "uid": "80f587ac-6835-473a-ac54-3fd28cdd905c"
+                    }
+                ],
+                "resourceVersion": "344620",
+                "uid": "30a463d6-3626-47d8-8fad-632a670116f7"
+            },
+            "results": [
+                {
+                    "message": "success",
+                    "policy": "k01-nicht-privilegiert",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 605240188,
+                        "seconds": 1796922950
+                    }
+                },
+                {
+                    "message": "rule is skipped due to policy exception: ausnahmen/a02-werkzeug",
+                    "policy": "k02-kein-root",
+                    "properties": {
+                        "exceptions": "a02-werkzeug",
+                        "process": "background scan"
+                    },
+                    "result": "skip",
+                    "rule": "exception",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 729932048,
+                        "seconds": 1796922950
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k03-speichergrenze",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 771101226,
+                        "seconds": 1796922950
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k05-digest",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 553158755,
+                        "seconds": 1796922950
+                    }
+                }
+            ],
+            "scope": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "werkzeug",
+                "namespace": "kontobuch",
+                "uid": "80f587ac-6835-473a-ac54-3fd28cdd905c"
+            },
+            "summary": {
+                "error": 0,
+                "fail": 0,
+                "pass": 3,
+                "skip": 1,
+                "warn": 0
+            }
+        },
+        {
+            "apiVersion": "wgpolicyk8s.io/v1alpha2",
+            "kind": "PolicyReport",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T14:38:55Z",
+                "generation": 37,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "kyverno"
+                },
+                "name": "8a62c301-c0c3-49a3-b828-0588701b4a16",
+                "namespace": "kontobuch",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "kind": "ReplicaSet",
+                        "name": "kontobuch-6bccf5c44",
+                        "uid": "8a62c301-c0c3-49a3-b828-0588701b4a16"
+                    }
+                ],
+                "resourceVersion": "338297",
+                "uid": "d896b50f-f1a2-4b6a-99e8-7da805636b6a"
+            },
+            "results": [
+                {
+                    "message": "success",
+                    "policy": "k01-nicht-privilegiert",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 918395254,
+                        "seconds": 1796920608
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k02-kein-root",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 48921152,
+                        "seconds": 1796920609
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k03-speichergrenze",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 107615746,
+                        "seconds": 1796920609
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k05-digest",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 822656034,
+                        "seconds": 1796920608
+                    }
+                }
+            ],
+            "scope": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "kontobuch-6bccf5c44",
+                "namespace": "kontobuch",
+                "uid": "8a62c301-c0c3-49a3-b828-0588701b4a16"
+            },
+            "summary": {
+                "error": 0,
+                "fail": 0,
+                "pass": 4,
+                "skip": 0,
+                "warn": 0
+            }
+        },
+        {
+            "apiVersion": "wgpolicyk8s.io/v1alpha2",
+            "kind": "PolicyReport",
+            "metadata": {
+                "creationTimestamp": "2026-12-10T13:42:20Z",
+                "generation": 11,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "kyverno"
+                },
+                "name": "8e5ad2a5-8592-4386-8d5e-e8bc8b06e1d6",
+                "namespace": "kontobuch",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "kind": "ReplicaSet",
+                        "name": "kontobuch-69c76dd77f",
+                        "uid": "8e5ad2a5-8592-4386-8d5e-e8bc8b06e1d6"
+                    }
+                ],
+                "resourceVersion": "338290",
+                "uid": "e568029e-179b-496b-8e26-20fa0aeddb48"
+            },
+            "results": [
+                {
+                    "message": "success",
+                    "policy": "k01-nicht-privilegiert",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 508963338,
+                        "seconds": 1796920608
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k02-kein-root",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 658990312,
+                        "seconds": 1796920608
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k03-speichergrenze",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 733185530,
+                        "seconds": 1796920608
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k05-digest",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 427821852,
+                        "seconds": 1796920608
+                    }
+                }
+            ],
+            "scope": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "kontobuch-69c76dd77f",
+                "namespace": "kontobuch",
+                "uid": "8e5ad2a5-8592-4386-8d5e-e8bc8b06e1d6"
+            },
+            "summary": {
+                "error": 0,
+                "fail": 0,
+                "pass": 4,
+                "skip": 0,
+                "warn": 0
+            }
+        },
+        {
+            "apiVersion": "wgpolicyk8s.io/v1alpha2",
+            "kind": "PolicyReport",
+            "metadata": {
+                "creationTimestamp": "2026-12-10T13:42:23Z",
+                "generation": 12,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "kyverno"
+                },
+                "name": "b2beab0d-afc1-46e5-addb-a5975d1ebfe4",
+                "namespace": "kontobuch",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "kind": "ReplicaSet",
+                        "name": "kontobuch-6bbd887854",
+                        "uid": "b2beab0d-afc1-46e5-addb-a5975d1ebfe4"
+                    }
+                ],
+                "resourceVersion": "338250",
+                "uid": "6b40a59b-b292-4ecd-b467-0f8fd580ad00"
+            },
+            "results": [
+                {
+                    "message": "success",
+                    "policy": "k01-nicht-privilegiert",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 265460916,
+                        "seconds": 1796920606
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k02-kein-root",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 356650794,
+                        "seconds": 1796920606
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k03-speichergrenze",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 435153695,
+                        "seconds": 1796920606
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k05-digest",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 217068817,
+                        "seconds": 1796920606
+                    }
+                }
+            ],
+            "scope": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "kontobuch-6bbd887854",
+                "namespace": "kontobuch",
+                "uid": "b2beab0d-afc1-46e5-addb-a5975d1ebfe4"
+            },
+            "summary": {
+                "error": 0,
+                "fail": 0,
+                "pass": 4,
+                "skip": 0,
+                "warn": 0
+            }
+        },
+        {
+            "apiVersion": "wgpolicyk8s.io/v1alpha2",
+            "kind": "PolicyReport",
+            "metadata": {
+                "creationTimestamp": "2026-12-10T13:53:23Z",
+                "generation": 10,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "kyverno"
+                },
+                "name": "b83d8c8c-abaa-45cd-9683-25afbd4f9850",
+                "namespace": "kontobuch",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "kind": "ReplicaSet",
+                        "name": "kontobuch-6fb5944bdb",
+                        "uid": "b83d8c8c-abaa-45cd-9683-25afbd4f9850"
+                    }
+                ],
+                "resourceVersion": "338253",
+                "uid": "042faa51-8d5a-43b6-b065-5a57817b37ac"
+            },
+            "results": [
+                {
+                    "message": "success",
+                    "policy": "k01-nicht-privilegiert",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 359090566,
+                        "seconds": 1796920606
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k02-kein-root",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 514492307,
+                        "seconds": 1796920606
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k03-speichergrenze",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 596998199,
+                        "seconds": 1796920606
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k05-digest",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 293327544,
+                        "seconds": 1796920606
+                    }
+                }
+            ],
+            "scope": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "kontobuch-6fb5944bdb",
+                "namespace": "kontobuch",
+                "uid": "b83d8c8c-abaa-45cd-9683-25afbd4f9850"
+            },
+            "summary": {
+                "error": 0,
+                "fail": 0,
+                "pass": 4,
+                "skip": 0,
+                "warn": 0
+            }
+        },
+        {
+            "apiVersion": "wgpolicyk8s.io/v1alpha2",
+            "kind": "PolicyReport",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T14:40:35Z",
+                "generation": 38,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "kyverno"
+                },
+                "name": "f4538634-e4b6-4230-b10e-e45bcfb7c60d",
+                "namespace": "kontobuch",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "kind": "ReplicaSet",
+                        "name": "kontobuch-866d66fd88",
+                        "uid": "f4538634-e4b6-4230-b10e-e45bcfb7c60d"
+                    }
+                ],
+                "resourceVersion": "338257",
+                "uid": "368a69cd-4738-45a9-832a-8565f496a2c1"
+            },
+            "results": [
+                {
+                    "message": "success",
+                    "policy": "k01-nicht-privilegiert",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 671953039,
+                        "seconds": 1796920606
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k02-kein-root",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 771643461,
+                        "seconds": 1796920606
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k03-speichergrenze",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 518630524,
+                        "seconds": 1796920606
+                    }
+                },
+                {
+                    "message": "success",
+                    "policy": "k05-digest",
+                    "properties": {
+                        "process": "background scan"
+                    },
+                    "result": "pass",
+                    "rule": "validation",
+                    "scored": true,
+                    "source": "KyvernoValidatingPolicy",
+                    "timestamp": {
+                        "nanos": 621067231,
+                        "seconds": 1796920606
+                    }
+                }
+            ],
+            "scope": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "kontobuch-866d66fd88",
+                "namespace": "kontobuch",
+                "uid": "f4538634-e4b6-4230-b10e-e45bcfb7c60d"
+            },
+            "summary": {
+                "error": 0,
+                "fail": 0,
+                "pass": 4,
+                "skip": 0,
+                "warn": 0
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

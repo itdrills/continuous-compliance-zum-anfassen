@@ -30,7 +30,8 @@ evidence store, all tools) and `werk2` (k3s agent running the product).
 | `pruefhandbuch/oscal/` | trestle workspace: translators `katalog_nach_oscal.py`, `umsetzung_nach_oscal.py`, `nachweise_nach_oscal.py`, the report writer `bericht.py`, profile `cra`, and the generated catalog and component definition |
 | `pruefhandbuch/ausnahmen.yaml` | the exception register (A-01 open, A-02 and A-03 ended) |
 | `pruefhandbuch/.forgejo/workflows/` | `pruefen.yaml` (checks the handbook itself) and `bericht.yaml` (writes, signs and stores the assessment report) |
-| `pruefhandbuch/schluessel/kontobuch.pub` | public Cosign key of the lab pipeline (as printed in the course) |
+| `pruefhandbuch/schluessel/` | public Cosign keys of the lab: `kontobuch.pub` (delivery pipeline), `sammler.pub` (journal seals of the collector), `revision.pub` (assessment report) |
+| `pruefhandbuch/sammler/tests/policyreports-blatt33.json` | calibration sample for the pipeline step "Befundregel geeicht": the real Kyverno policy reports behind journal sheet 33, copied from the lab's evidence store |
 | `lab/werk1/` | configuration files used in the course: k3s config and audit policy, registries, zot, Forgejo, systemd units, Kyverno Helm values |
 | `lab/rustfs-policies/` | RustFS access policies for the collector, the report job and the auditor |
 
@@ -56,17 +57,13 @@ Known limits, all discussed in the course:
 
 ## Not included
 
-- **No keys, passwords or tokens.** Create your own Cosign key pairs (`kontobuch`, `sammler`,
-  `revision`) and put the public keys into `pruefhandbuch/schluessel/` as `kontobuch.pub`,
-  `sammler.pub` and `revision.pub`; the private keys belong in Forgejo secrets
-  (`COSIGN_PRIVATE_KEY`, `COSIGN_PASSWORD`, `SIEGEL_REVISION`, `SIEGEL_PASSWORT`,
-  `BERICHTER_GEHEIMNIS`) and Kubernetes secrets (`sammler-archiv`, `sammler-siegel`).
-  `sammler.pub` and `revision.pub` of the lab are not printed in the course and are not included.
+- **No private keys, passwords or tokens.** The public keys in `pruefhandbuch/schluessel/` belong
+  to the lab; in your own lab create your own Cosign key pairs (`kontobuch`, `sammler`, `revision`)
+  and replace them. The private keys belong in Forgejo secrets (`COSIGN_PRIVATE_KEY`,
+  `COSIGN_PASSWORD`, `SIEGEL_REVISION`, `SIEGEL_PASSWORT`, `BERICHTER_GEHEIMNIS`) and Kubernetes
+  secrets (`sammler-archiv`, `sammler-siegel`).
 - `/etc/rustfs/rustfs.env` (contains the RustFS admin credentials) and the runner configuration
   (instance-specific runner IDs and token files).
-- `pruefhandbuch/sammler/tests/policyreports-blatt33.json` – the calibration sample is a real policy
-  report copied from the lab's evidence store on day 16. Copy one from your own store; until then the
-  pipeline step "Befundregel geeicht" fails.
 - The passes `ausnahmen/a02-werkzeug.yaml` and `ausnahmen/a03-analyse.yaml`: ended exceptions are
   deleted from the repository (day 13/16); their register entries remain.
 - Collected evidence, journal sheets, assessment results and reports – you produce them yourself.
